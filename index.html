@@ -6,6 +6,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>RIDE LOG — トレーニング管理</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -25,12 +27,12 @@ header{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,#0d1b2
   border-bottom:1px solid var(--line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 header h1{font-family:var(--disp);font-size:1.7rem;letter-spacing:.06em;color:var(--sky)}
 header h1 span{color:var(--orange)}
-header .sub{font-size:.72rem;color:var(--sub);letter-spacing:.05em}
+header .sub{font-size:.78rem;color:var(--sub);letter-spacing:.05em}
 main{max-width:820px;margin:0 auto;
   padding:16px calc(14px + env(safe-area-inset-right,0px)) 30px calc(14px + env(safe-area-inset-left,0px))}
 h2{font-family:var(--head);font-size:1.15rem;font-weight:600;color:var(--sky);border-left:4px solid var(--orange);padding-left:10px;margin:22px 0 12px;letter-spacing:.04em}
 /* 見出しの横に出す対象期間 */
-.h2-range{display:inline-block;font-family:var(--body);font-size:.72rem;font-weight:400;color:var(--sub);
+.h2-range{display:inline-block;font-family:var(--body);font-size:.78rem;font-weight:400;color:var(--sub);
   letter-spacing:0;white-space:nowrap;margin-left:2px;font-variant-numeric:tabular-nums}
 h3{font-family:var(--head);font-size:.98rem;font-weight:600;color:var(--txt);margin:14px 0 8px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
@@ -39,8 +41,8 @@ h3{font-family:var(--head);font-size:.98rem;font-weight:600;color:var(--txt);mar
 .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center}
 .stat .num{font-family:var(--disp);font-size:2rem;color:var(--orange);line-height:1.1}
 .stat .num small{font-size:1rem;color:var(--sub)}
-.stat .lbl{font-size:.7rem;color:var(--sub);letter-spacing:.05em}
-.badge{display:inline-block;font-size:.68rem;font-weight:700;padding:1px 8px;border-radius:20px;color:#0d1b2a;vertical-align:middle}
+.stat .lbl{font-size:.78rem;color:var(--sub);letter-spacing:.05em}
+.badge{display:inline-block;font-size:.78rem;font-weight:700;padding:1px 8px;border-radius:20px;color:#0d1b2a;vertical-align:middle}
 button,select,input,textarea{font-family:var(--body);font-size:16px;color:var(--txt)}
 button{cursor:pointer;border:none;border-radius:9px;padding:10px 16px;font-weight:700;background:var(--card2)}
 .btn-p{background:var(--orange);color:#0d1b2a}
@@ -50,9 +52,9 @@ button{cursor:pointer;border:none;border-radius:9px;padding:10px 16px;font-weigh
 .btn-sm{padding:5px 12px;font-size:.8rem}
 input,select,textarea{background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:9px 11px;width:100%}
 input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--sky);outline-offset:1px}
-label{display:block;font-size:.75rem;color:var(--sub);margin:8px 0 3px;letter-spacing:.03em}
+label{display:block;font-size:.78rem;color:var(--sub);margin:8px 0 3px;letter-spacing:.03em}
 table{width:100%;border-collapse:collapse;font-size:.82rem}
-th{font-family:var(--head);font-weight:600;color:var(--sky);text-align:left;padding:6px 8px;border-bottom:2px solid var(--line);font-size:.76rem;white-space:nowrap}
+th{font-family:var(--head);font-weight:600;color:var(--sky);text-align:left;padding:6px 8px;border-bottom:2px solid var(--line);font-size:.78rem;white-space:nowrap}
 td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 .menu-item{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--sky);border-radius:10px;padding:12px 14px;margin-bottom:10px;cursor:pointer}
 .menu-item .m-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -69,10 +71,10 @@ td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 .co-cau{background:rgba(255,159,28,.1);border-color:var(--orange)}
 .ins-t{font-weight:700;font-size:.88rem;margin-bottom:3px}
 .ins-d{font-size:.8rem;color:var(--txt);opacity:.9;margin-bottom:4px}
-.ins-e{font-size:.73rem;color:var(--sub);font-variant-numeric:tabular-nums}
+.ins-e{font-size:.78rem;color:var(--sub);font-variant-numeric:tabular-nums}
 nav{position:fixed;bottom:0;left:0;right:0;z-index:60;display:flex;background:#0a1520;border-top:1px solid var(--line);
   padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
-nav button{flex:1;background:none;border-radius:0;padding:9px 2px 7px;color:var(--sub);font-size:.62rem;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.2}
+nav button{flex:1;background:none;border-radius:0;padding:9px 2px 7px;color:var(--sub);font-size:.78rem;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.2}
 nav button .ic{font-size:1.15rem;line-height:1}
 nav button.active{color:var(--orange)}
 .day-card{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
@@ -83,7 +85,7 @@ nav button.active{color:var(--orange)}
 .sess-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .sess .sname{font-weight:700;font-size:.9rem}
 .sess .spec{font-size:.78rem;color:var(--sub)}
-.done-chip{font-size:.7rem;font-weight:700;padding:1px 9px;border-radius:20px}
+.done-chip{font-size:.78rem;font-weight:700;padding:1px 9px;border-radius:20px}
 .done-yes{background:var(--green);color:#0d1b2a}
 .done-no{background:var(--line);color:var(--sub)}
 .row{display:flex;gap:8px;flex-wrap:wrap}
@@ -91,25 +93,25 @@ nav button.active{color:var(--orange)}
 .bar-bg{background:var(--bg2);border-radius:20px;height:14px;overflow:hidden;margin:6px 0}
 .bar-fill{height:100%;background:linear-gradient(90deg,var(--sky),var(--orange));border-radius:20px;transition:width .5s}
 .note-line{border-left:3px solid var(--sky);padding:4px 10px;margin:6px 0;font-size:.83rem;background:var(--bg2);border-radius:0 8px 8px 0}
-.note-line .nd{color:var(--orange);font-family:var(--head);font-size:.75rem}
-.tag{font-size:.66rem;border:1px solid var(--line);color:var(--sub);border-radius:20px;padding:0 8px;margin-right:4px}
-.ftp-past{display:inline-block;font-size:.66rem;border:1px solid var(--line);color:var(--sub);border-radius:20px;padding:0 8px;margin-left:6px;white-space:nowrap}
+.note-line .nd{color:var(--orange);font-family:var(--head);font-size:.78rem}
+.tag{font-size:.78rem;border:1px solid var(--line);color:var(--sub);border-radius:20px;padding:0 8px;margin-right:4px}
+.ftp-past{display:inline-block;font-size:.78rem;border:1px solid var(--line);color:var(--sub);border-radius:20px;padding:0 8px;margin-left:6px;white-space:nowrap}
 .rd-wrap{margin-top:8px}
-.rd-wrap>summary{font-size:.76rem;color:var(--sky);cursor:pointer;padding:2px 0}
+.rd-wrap>summary{font-size:.78rem;color:var(--sky);cursor:pointer;padding:2px 0}
 .rd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:5px;margin-top:6px}
 .rd-i{background:var(--bg2);border:1px solid var(--line);border-radius:7px;padding:4px 7px}
-.rd-l{display:block;font-size:.65rem;color:var(--sub)}
+.rd-l{display:block;font-size:.78rem;color:var(--sub)}
 .rd-v{display:block;font-size:.86rem;font-weight:700;font-variant-numeric:tabular-nums}
 .cond-scale{margin-top:6px;margin-bottom:2px}
 .cs-grid{margin-top:6px;display:flex;flex-direction:column;gap:4px}
 .cs-row{display:flex;gap:8px;align-items:flex-start;background:var(--bg2);border:1px solid var(--line);border-radius:7px;padding:5px 8px}
 .cs-n{flex:0 0 22px;height:22px;border-radius:6px;background:var(--sky);color:#08131d;font-weight:700;font-size:.78rem;display:flex;align-items:center;justify-content:center}
-.cs-b{font-size:.72rem;line-height:1.45}
+.cs-b{font-size:.78rem;line-height:1.45}
 .cs-a{color:var(--sub)}
 .screen{display:none}
 .screen.active{display:block;animation:fade .25s}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
-.zonebar{display:flex;border-radius:8px;overflow:hidden;height:26px;margin:8px 0;font-size:.68rem;font-weight:700;color:#0d1b2a;text-align:center}
+.zonebar{display:flex;border-radius:8px;overflow:hidden;height:26px;margin:8px 0;font-size:.78rem;font-weight:700;color:#0d1b2a;text-align:center}
 .zonebar div{display:flex;align-items:center;justify-content:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:420px){.grid3{grid-template-columns:repeat(3,1fr);gap:6px}.stat .num{font-size:1.6rem}}
@@ -120,33 +122,79 @@ nav button.active{color:var(--orange)}
 .modal h3{margin-top:0;color:var(--sky)}
 .m-err{color:var(--red);font-size:.8rem;margin-top:6px;min-height:1em}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}
-.cal-head{text-align:center;font-size:.7rem;color:var(--sub);font-family:var(--head);padding:2px 0}
+.cal-head{text-align:center;font-size:.78rem;color:var(--sub);font-family:var(--head);padding:2px 0}
 .cal-cell{background:var(--bg2);border:1px solid var(--line);border-radius:8px;min-height:54px;padding:3px 4px;cursor:pointer;position:relative}
-.cal-cell .cd{font-size:.72rem;color:var(--sub)}
+.cal-cell .cd{font-size:.78rem;color:var(--sub)}
 .cal-cell.cal-out{opacity:.3}
 .cal-cell.cal-today{border-color:var(--orange);border-width:2px}
 .cal-cell.cal-today .cd{color:var(--orange);font-weight:700}
 .cal-dots{display:flex;gap:3px;flex-wrap:wrap;margin-top:3px}
 .cal-dot{width:8px;height:8px;border-radius:50%}
-.cal-ok{position:absolute;top:2px;right:4px;color:var(--green);font-size:.72rem;font-weight:700}
+.cal-ok{position:absolute;top:2px;right:4px;color:var(--green);font-size:.78rem;font-weight:700}
 /* 記録画面のカレンダー（日付を選ぶためのもの。プラン画面のものより小さめ） */
 #logCalGrid .cal-cell{min-height:40px;padding:2px 3px}
 #logCalGrid .cal-cell.lc-sel{background:var(--card2);border-color:var(--sky);border-width:2px}
 #logCalGrid .cal-cell.lc-sel .cd{color:var(--sky);font-weight:700}
 #logCalGrid .cal-dots{gap:2px;margin-top:2px;justify-content:flex-start}
 #logCalGrid .cal-dot{width:6px;height:6px}
-#logCalGrid .cal-ok{font-size:.62rem;top:1px;right:3px}
-.cal-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:.7rem;color:var(--sub);align-items:center}
+#logCalGrid .cal-ok{font-size:.78rem;top:1px;right:3px}
+.cal-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:.78rem;color:var(--sub);align-items:center}
 .cal-legend span{display:flex;align-items:center;gap:4px}
 .cal-legend i{display:inline-block;width:8px;height:8px;border-radius:50%}
 .avail-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.avail-grid select{padding:6px 2px;font-size:13px;text-align:center}
-.avail-d{text-align:center;font-size:.74rem;color:var(--sky);font-weight:700;line-height:1.2}
-.avail-d small{display:block;font-size:.62rem;color:var(--sub);font-weight:400}
+.avail-grid select{padding:6px 14px 6px 2px;font-size:16px;text-align:center;text-align-last:center;-webkit-appearance:none;appearance:none;
+  background:var(--bg2) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%239db4cf'/></svg>") no-repeat right 5px center}
+.avail-d{text-align:center;font-size:.78rem;color:var(--sky);font-weight:700;line-height:1.2}
+.avail-d small{display:block;font-size:.78rem;color:var(--sub);font-weight:400}
 @media(max-width:420px){.avail-grid{grid-template-columns:repeat(4,1fr)}}
 .tag-auto{border-color:var(--green);color:var(--green)}
 .tag-short{border-color:var(--sky);color:var(--sky)}
 .need{outline:2px solid var(--orange);outline-offset:1px}
+/* 押しやすさ: 押せる部品は高さ44px以上（Appleの目安は44ポイント） */
+button{min-height:44px}
+.btn-sm{padding:8px 14px;font-size:.86rem}
+input:not([type=checkbox]):not([type=file]),select,textarea{min-height:44px}
+label:has(input[type=checkbox]){min-height:44px}
+summary{padding:11px 0}
+nav button{font-size:.72rem;min-height:58px}
+nav button .ic{font-size:1.3rem}
+#logCalGrid .cal-cell{min-height:44px}
+.sess .spec{font-size:.84rem}
+/* 達成度の印 */
+.comp-chip{font-size:.78rem;font-weight:700;border:1px solid;border-radius:20px;padding:1px 10px;white-space:nowrap}
+/* メニューの形（幅＝時間、高さ＝強度） */
+.wbar{display:flex;align-items:flex-end;gap:2px;height:40px;margin:8px 0 2px;border-bottom:1px solid var(--line)}
+.wbar i{display:block;border-radius:3px 3px 0 0;min-width:3px}
+.wbar-cap{font-size:.78rem;color:var(--sub)}
+/* メモを手順として見せる */
+.note-box{margin-top:6px;font-size:.9rem}
+.note-s{margin:2px 0}
+.note-lead{font-weight:700;color:var(--orange)}
+.steps{margin:4px 0 4px 24px;padding:0}
+.steps li{margin:3px 0}
+.short-note{border-left:3px solid var(--sky);padding-left:10px;margin-top:4px}
+.short-note .note-lead{color:var(--sky)}
+.today-sess{padding:12px 14px}
+.today-sess .sname{font-size:1.02rem}
+/* 1週間の帯 */
+.wstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0 6px}
+.wcell{background:var(--bg2);border:1px solid var(--line);border-radius:8px;text-align:center;padding:5px 0;cursor:pointer;min-height:50px}
+.wcell span{display:block;font-size:.78rem;color:var(--sub)}
+.wcell b{font-size:1.05rem;line-height:1.25}
+.wcell.wtoday{border-color:var(--orange);border-width:2px}
+.wlegend{font-size:.78rem;color:var(--sub);margin-top:6px}
+.cond-line{font-size:.86rem;margin:8px 2px 0;line-height:1.7}
+.outlook{font-size:.82rem;color:var(--sub);margin-top:8px;padding:8px 10px;background:var(--bg2);border-radius:8px}
+.move-list{display:flex;flex-direction:column;gap:6px}
+.move-list button{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;color:var(--txt)}
+.move-list button b{white-space:nowrap}
+.move-list button span{font-size:.8rem;color:var(--sub);font-weight:400;text-align:right}
+.move-list em{font-style:normal}
+.sess-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
+.tiles.t2{grid-template-columns:1fr 1fr}
+.comp-line{font-size:.84rem;margin:10px 2px 0}
+.hint{font-size:.8rem;color:var(--sub);margin:8px 2px 0}
 .mt8{margin-top:8px}.mt14{margin-top:14px}
 .flexb{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 </style>
@@ -160,16 +208,13 @@ nav button.active{color:var(--orange)}
 
 <!-- ══════ ダッシュボード ══════ -->
 <section class="screen" id="scr-home">
-  <div class="grid3">
-    <div class="stat"><div class="num" id="d-ftp">--<small>W</small></div><div class="lbl">FTP</div></div>
-    <div class="stat"><div class="num" id="d-wkg">--</div><div class="lbl">W/kg</div></div>
-    <div class="stat"><div class="num" id="d-count">--<small>日</small></div><div class="lbl">レースまで</div></div>
-  </div>
-  <div id="d-pmc"></div>
-  <h2>今日のメニュー <span style="font-size:.75rem;color:var(--sub)" id="d-today"></span></h2>
+  <div id="d-top"></div>
+  <h2>今日のメニュー <span style="font-size:.8rem;color:var(--sub)" id="d-today"></span></h2>
   <div id="d-sessions"></div>
   <h2>今週の進捗</h2>
   <div class="card" id="d-week"></div>
+  <div id="d-pmc"></div>
+  <div id="d-stats"></div>
   <div class="callout co-info" id="d-export" style="cursor:pointer"></div>
 </section>
 
@@ -208,7 +253,7 @@ nav button.active{color:var(--orange)}
         <button class="btn-ghost btn-sm" onclick="app.calShift(1)">翌月 ▶</button>
       </div>
       <div class="cal-grid" id="calGrid"></div>
-      <p style="font-size:.72rem;color:var(--sub)" class="mt8">●はその日の予定メニュー(色=ゾーン)、✓は全メニュー実施済み。日付をタップすると内容が開きます。</p>
+      <p style="font-size:.8rem;color:var(--sub)" class="mt8">●はその日の予定メニュー（色＝ゾーン）。右上の印は達成度です（<span style="color:var(--green)">✓</span> 予定どおり／<span style="color:var(--z3)">△</span> 一部・多め／<span style="color:var(--red)">×</span> 未実施）。日付をタップすると内容が開きます。</p>
     </div>
   </div>
 </section>
@@ -227,7 +272,9 @@ nav button.active{color:var(--orange)}
       <span><i class="cal-dot" style="background:var(--orange)"></i>ライド</span>
       <span><i class="cal-dot" style="background:var(--z2)"></i>メニュー</span>
       <span><i class="cal-dot" style="background:var(--sub)"></i>記録のみ</span>
-      <span style="color:var(--green)">✓ 全て実施</span>
+      <span><b style="color:var(--green)">✓</b>予定どおり</span>
+      <span><b style="color:var(--z3)">△</b>一部・多め</span>
+      <span><b style="color:var(--red)">×</b>未実施</span>
     </div>
     <div class="row mt8">
       <div style="flex:1"><label>記録する日</label><input type="date" id="logDate" onchange="app.logPickDate(this.value)"></div>
@@ -253,14 +300,14 @@ nav button.active{color:var(--orange)}
     <div id="availBox"></div>
     <h3>② コピーしてAIに貼り付ける</h3>
     <div class="row">
-      <button class="btn-p" onclick="app.copyCoachSummary()">📋 サマリーをコピー</button>
+      <button class="btn-p" style="flex:2;white-space:nowrap" onclick="app.copyCoachSummary()">📋 サマリーをコピー</button>
       <button class="btn-ghost" onclick="app.previewCoachSummary()">内容を確認</button>
     </div>
   </div>
   <div id="revWeekWrap">
   <div class="card">
     <label>レビューする週</label>
-    <select id="revWeekSel" onchange="app.renderReview()"></select>
+    <select id="revWeekSel" onchange="app._revWeek=this.value;app.renderReview()"></select>
   </div>
   <div id="revBody"></div>
   </div>
@@ -334,7 +381,7 @@ nav button.active{color:var(--orange)}
     <p style="font-size:.8rem;color:var(--sub)">Garmin で記録したライドを intervals.icu 経由で取り込みます。時間・距離・NP・パワー・心拍に加え、<b>ゾーン滞在時間・EF・デカップリング・獲得標高</b>などの詳細指標も入ります。</p>
     <div id="s-icu" class="mt8"></div>
     <button class="btn-p btn-sm mt8" onclick="app.icuSettingsDialog()">APIキーを設定する</button>
-    <div class="callout co-info" style="font-size:.76rem">APIキーは<b>この端末の中だけ</b>に保存され、書き出すJSONには含まれません。</div>
+    <div class="callout co-info" style="font-size:.78rem">APIキーは<b>この端末の中だけ</b>に保存され、書き出すJSONには含まれません。</div>
     <details><summary style="font-size:.8rem;color:var(--sub);cursor:pointer">はじめての設定手順</summary>
       <ol style="font-size:.82rem">
         <li><a href="https://intervals.icu" target="_blank" rel="noopener" style="color:var(--sky)">intervals.icu</a> で無料アカウントを作る</li>
@@ -352,7 +399,7 @@ nav button.active{color:var(--orange)}
       <div><label>開始時の ATL</label><input id="s-seedatl" type="number" inputmode="numeric" placeholder="未設定"></div>
     </div>
     <button class="btn-s btn-sm mt8" onclick="app.savePmcSeed()">初期値を保存</button>
-    <p style="font-size:.73rem;color:var(--sub)" class="mt8">目安: 週の合計TSSを7で割った値がおおよそのCTLです（例: 週500TSSなら約70）。ATLは直近1週間の負荷なので、同程度か少し高めの値を入れてください。</p>
+    <p style="font-size:.78rem;color:var(--sub)" class="mt8">目安: 週の合計TSSを7で割った値がおおよそのCTLです（例: 週500TSSなら約70）。ATLは直近1週間の負荷なので、同程度か少し高めの値を入れてください。</p>
   </div>
   <h2>体重の更新</h2>
   <div class="card">
@@ -362,17 +409,18 @@ nav button.active{color:var(--orange)}
     </div>
     <h3>体重履歴</h3><div id="s-whist"></div>
   </div>
-  <h2>データの共有・バックアップ</h2>
+  <h2>データのバックアップ</h2>
   <div class="card">
-    <p style="font-size:.8rem;color:var(--sub)">全データをJSONファイルとして書き出します。書き出したファイルをGoogleドライブに保存し、もう一方の端末で「読み込み」してください。</p>
+    <p style="font-size:.84rem;color:var(--sub)">全データをJSONファイルとして書き出します。週に1回、Googleドライブなどに保存してください。別の端末に移すときは、そのファイルを「読み込み」します。</p>
     <div class="row mt8">
       <button class="btn-p" onclick="app.exportAndDrive()">書き出してドライブを開く</button>
       <button class="btn-s" onclick="app.exportData()">書き出しのみ</button>
       <button class="btn-ghost" onclick="document.getElementById('impFile').click()">読み込み</button>
     </div>
-    <p style="font-size:.73rem;color:var(--sub)" class="mt8">スマホでは共有メニューが開くので「Drive」を選んで共有フォルダに保存してください。パソコンではファイルが保存され、同時に開くGoogleドライブへドラッグ＆ドロップしてください。</p>
+    <p style="font-size:.78rem;color:var(--sub)" class="mt8">スマホでは共有メニューが開くので「Drive」を選んで共有フォルダに保存してください。パソコンではファイルが保存され、同時に開くGoogleドライブへドラッグ＆ドロップしてください。</p>
     <input type="file" id="impFile" accept=".json,.txt,application/json,text/plain" class="hidden" onchange="app.importData(this)">
-    <p style="font-size:.75rem;color:var(--sub)" class="mt8" id="s-lastexp"></p>
+    <p style="font-size:.8rem;color:var(--sub)" class="mt8" id="s-lastexp"></p>
+    <p style="font-size:.8rem;color:var(--sub)" id="s-persist"></p>
     <div class="callout co-info" style="font-size:.78rem">読み込み時は<b>新しい記録だけを取り込み</b>ます（既存データは消えません）。すべて置き換えたい場合は下の詳細オプションを使ってください。</div>
     <details><summary style="font-size:.8rem;color:var(--sub);cursor:pointer">詳細オプション</summary>
       <button class="btn-ghost btn-sm mt8" onclick="app.importReplace()">読み込んだファイルで全て置き換える</button>
@@ -397,7 +445,7 @@ nav button.active{color:var(--orange)}
     <div id="mBody"></div>
     <p class="m-err" id="mErr"></p>
     <div class="row mt8">
-      <button class="btn-ghost" onclick="app.closeModal()">キャンセル</button>
+      <button class="btn-ghost" id="mCancel" onclick="app.closeModal()">キャンセル</button>
       <button class="btn-p" id="mOK">OK</button>
     </div>
   </div>
@@ -444,15 +492,15 @@ const DEFAULT_DATA = {
      how:"会話ができる強度を崩さず淡々と。全練習時間の約8割をこの領域以下で行うのが目安。",
      caution:"強度が上がってZ3に入ると別の練習になる。ペース管理を徹底。",fatigue:2},
     {id:"tempo",name:"テンポ走",cat:"中強度",zone:"Z3",pMin:76,pMax:90,cad:"85-95",st:{type:"c",wMin:20,wMax:60},
-     purpose:"筋持久力とレース巡航強度への適応",effect:"有酸素能力・筋持久力を効率的に強化。レースの巡航ペースへの慣れ。",
-     how:"単独走や集団ローテで自然に入りやすい強度。",
+     purpose:"筋持久力と、長く踏み続ける力の強化",effect:"有酸素能力・筋持久力を効率的に強化。平地や長い登りを一定のペースで走る力がつく。",
+     how:"少し息が弾むが、一定のペースで続けられる強度。",
      caution:"多用すると「疲れるが伸びが小さい」グレーゾーンに。量をコントロール。",fatigue:4},
     {id:"sst",name:"スイートスポット (SST)",cat:"中強度",zone:"Z3",pMin:88,pMax:94,cad:"85-95",st:{type:"i",wMin:10,wMax:30,sets:"2-3",rest:5},
      purpose:"FTP向上（時間対効果重視）",effect:"閾値走ほど消耗せずFTPを押し上げる。限られた練習時間に最適。",
      how:"閾値のすぐ下を狙う。平日の中核メニューに向く。",
      caution:"上限94%を守る。Z4に入ると回復コストが増える。",fatigue:5},
     {id:"threshold",name:"閾値走 (FTPインターバル)",cat:"高強度",zone:"Z4",pMin:91,pMax:105,cad:"88-92",st:{type:"i",wMin:8,wMax:20,sets:"2-4",rest:10},
-     purpose:"FTPそのものの向上",effect:"乳酸を「出しながら処理する」能力を高める。長い登坂・逃げの巡航に直結。",
+     purpose:"FTPそのものの向上",effect:"乳酸を「出しながら処理する」能力を高める。長い登りを粘る力に直結。",
      how:"代表例: 2×20分 @95-98%FTP、レスト10分。",
      caution:"週2回まで。翌日は回復走かエンデュランス走に留める。",fatigue:7},
     {id:"vo2max",name:"VO2maxインターバル",cat:"高強度",zone:"Z5",pMin:106,pMax:120,cad:"95-105",st:{type:"i",wMin:3,wMax:5,sets:"4-6",rest:4},
@@ -460,12 +508,12 @@ const DEFAULT_DATA = {
      how:"レストは運動時間と同程度（例: 4分走・4分レスト）。3〜5分全力で持続できる強度。",
      caution:"最も消耗が大きい。週1〜2回まで。前後に回復日を。",fatigue:9},
     {id:"anaerobic",name:"無酸素インターバル",cat:"高強度",zone:"Z6",pMin:121,pMax:150,cad:"95-110",st:{type:"i",wMin:0.5,wMax:2,sets:"5-10",rest:4},
-     purpose:"アタック・ブリッジ・ゴール前の抜け出し",effect:"無酸素性のパワー持続力を鍛える。数十秒〜1分の勝負所を支える。",
+     purpose:"短い登りや加速での余裕",effect:"無酸素性のパワー持続力を鍛える。数十秒〜1分の急な登りや加速を支える。",
      how:"レストは運動時間の2〜3倍。パワーが維持できなくなったら打ち切る。",
      caution:"消耗が大きい。パワーが落ちたら本数が残っていても打ち切る。週1〜2回まで。",fatigue:8},
     {id:"sprint",name:"スプリント",cat:"高強度",zone:"Z7",pMin:151,pMax:null,cad:"110-130",st:{type:"i",wMin:0.1,wMax:0.25,sets:"5-10",rest:4},
-     purpose:"最大出力と神経系（もがき）の強化",effect:"最大パワーと素早いペダリングの神経筋協調を鍛える。スプリンター型の武器を磨く。",
-     how:"5〜15秒全力×5〜10本。レストは完全回復(3〜5分)。低速もがき出し・ロングスプリント等、形式を変える。",
+     purpose:"最大出力と神経系の強化",effect:"最大パワーと、素早いペダリングの神経と筋肉の連携を鍛える。",
+     how:"5〜15秒全力×5〜10本。レストは完全回復(3〜5分)。低速からの加速、長めのスプリントなど、形式を変える。",
      caution:"疲れていない日に実施。実走では安全な場所で。",fatigue:5},
     {id:"sfr",name:"SFR (低ケイデンス高トルク)",cat:"技術・筋力系",zone:"Z3",pMin:80,pMax:100,cad:"40-50",st:{type:"i",wMin:5,wMax:10,sets:"3-5",rest:5},
      purpose:"ペダリング筋力・トルクの強化",effect:"自転車上で行う筋トレ。ペダリング筋力を競技動作に近い形で鍛える。",
@@ -478,6 +526,7 @@ const DEFAULT_DATA = {
   ],
   customMenus:[], // AI/手作業で追加したメニュー(内蔵10種と違い、更新で消えない)
   avail:{},       // 週ごとの「使える時間」 {週の月曜日:{mins:[月..日],note}}
+  icuIgnored:[],  // 自分で削除した intervals.icu のライドID
   weeks:[],
   lastExport:null
 };
@@ -492,6 +541,7 @@ const COND_SCALE=[
   {v:1,label:"不調",  desc:"痛み・発熱・強い疲労・気分の落ち込み",act:"休む"}
 ];
 const KEY="rideLogData_v1";
+const WKEY="rideLog_safariWarn_v1";  // 「ホーム画面から開いていません」の案内を止めた期限（data とは別領域）
 const AKEY="rideLog_icuKey_v1";   // ★APIキー専用。data とは別領域なので書き出しJSONに混入しない
 
 /* intervals.icu のパワーゾーン滞在時間を Z1〜Z7 の配列に直す */
@@ -574,17 +624,70 @@ const app={
       this.data=raw?JSON.parse(raw):JSON.parse(JSON.stringify(DEFAULT_DATA));
     }catch(e){ this.data=JSON.parse(JSON.stringify(DEFAULT_DATA)); }
     this.data=this.migrate(this.data);
-    const wk=this.weekOf(this.todayStr());
-    this.curWeek=this.data.weeks.find(w=>w.weekStartDate===wk)?wk:(this.data.weeks[0]?this.data.weeks[0].weekStartDate:null);
+    this._day=this.todayStr();
+    this.curWeek=this.defaultWeek();
     document.getElementById('logDate').value=this.todayStr();
+    this.requestPersist();
     this.renderAll();
+    // アプリを開いたまま日付が変わった場合に、再び表示された時点で「今日」を更新する
+    document.addEventListener("visibilitychange",()=>{ if(!document.hidden)this.refreshIfNewDay(); });
+    window.addEventListener("pageshow",()=>this.refreshIfNewDay());
   },
+  // プラン画面で最初に開く週: 今週 → 無ければ直近の予定の週 → それも無ければ最後の週
+  defaultWeek(){
+    const mon=this.weekOf(this.todayStr()), ws=this.data.weeks.map(w=>w.weekStartDate).sort();
+    if(ws.indexOf(mon)>=0)return mon;
+    const fut=ws.filter(w=>w>mon), past=ws.filter(w=>w<mon);
+    return fut.length?fut[0]:(past.length?past[past.length-1]:null);
+  },
+  refreshIfNewDay(){
+    const t=this.todayStr(); if(t===this._day)return;
+    const prev=this._day; this._day=t;
+    const ld=document.getElementById("logDate");
+    if(ld.value===prev){ ld.value=t; this.logCalMonth=t.slice(0,7); }   // 「今日」を見ていた場合だけ追従する
+    if(this.curWeek===this.weekOf(prev)&&this.data.weeks.some(w=>w.weekStartDate===this.weekOf(t)))this.curWeek=this.weekOf(t);
+    this._dataStamp++;                                                   // CTLなどを今日まで計算し直す
+    this.renderHead();
+    if(!document.getElementById("modalBg").classList.contains("hidden"))return;   // 入力途中の画面は触らない
+    const act=document.querySelector("nav button.active");
+    this.nav(act?act.dataset.scr:"home");
+  },
+  /* --- データを守る ---------------------------------------------------
+     iPhoneのSafariは、7日間使わなかったサイトの保存データを消すことがある。
+     ホーム画面に追加したアイコンから開いた場合は対象外。
+     そこで (1) ブラウザに「消さないで」と要求し、(2) iPhoneでホーム画面以外から
+     開いているときは知らせる。                                          */
+  persistState:null,
+  requestPersist(){
+    try{
+      const st=navigator.storage;
+      if(!st||!st.persist){ this.persistState="na"; return; }
+      Promise.resolve(st.persisted?st.persisted():false).then(p=>p?true:st.persist())
+        .then(ok=>{ this.persistState=ok?"on":"off"; const el=document.getElementById("s-persist"); if(el)el.innerHTML=this.persistHtml(); })
+        .catch(()=>{ this.persistState="na"; });
+    }catch(e){ this.persistState="na"; }
+  },
+  persistHtml(){
+    const st=this.persistState;
+    return "保存の保護: "+(st==="on"?'<b style="color:var(--green)">有効</b>（ブラウザが自動で消さない設定になっています）'
+      :st==="off"?'<b style="color:var(--orange)">未許可</b>（ブラウザの判断です。週1回の書き出しを続けてください）'
+      :'この端末のブラウザでは使えません（週1回の書き出しを続けてください）');
+  },
+  isIOS(){ return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1); },
+  isStandalone(){ return navigator.standalone===true||!!(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches); },
+  safariWarnNeeded(){
+    if(!this.isIOS()||this.isStandalone())return false;
+    try{ const until=localStorage.getItem(WKEY); if(until&&until>=this.todayStr())return false; }catch(e){}
+    return true;
+  },
+  safariWarnSnooze(){ try{ localStorage.setItem(WKEY,this.addDays(this.todayStr(),30)); }catch(e){} this.renderHome(); },
   // 旧形式・欠損フィールドを現行形式に変換する(将来の形式変更にも、ここに変換処理を追加していく)
   migrate(d){
     if(!d||typeof d!=="object")return JSON.parse(JSON.stringify(DEFAULT_DATA));
     if(!d.meta)d.meta={};
-    d.meta.version="1.3";
+    d.meta.version="1.4";
     if(!d.avail||typeof d.avail!=="object"||Array.isArray(d.avail))d.avail={};
+    if(!Array.isArray(d.icuIgnored))d.icuIgnored=[];   // 自分で削除した intervals.icu のライド（取り込みで復活させない）
     // athlete
     if(!d.athlete)d.athlete=JSON.parse(JSON.stringify(DEFAULT_DATA.athlete));
     const a=d.athlete;
@@ -603,6 +706,8 @@ const app={
     d.customMenus=d.customMenus.filter(m=>m&&m.id&&builtinIds.indexOf(m.id)<0)
                                .map(m=>normalizeMenu(m)).filter(Boolean);
     d.menus=JSON.parse(JSON.stringify(DEFAULT_DATA.menus)).concat(JSON.parse(JSON.stringify(d.customMenus)));
+    const ftpDates=a.ftpHistory.filter(h=>h&&h.date&&Number(h.ftpW)>0).map(h=>String(h.date)).sort();
+    const firstFtpDate=ftpDates.length?ftpDates[0]:null;
     // weeks
     if(!Array.isArray(d.weeks))d.weeks=[];
     // weekStartDate が無い/不正な週は救えないので捨てる
@@ -652,9 +757,14 @@ const app={
         if(!Array.isArray(dl.rides))dl.rides=[];
         dl.rides.forEach(r=>{ // FTPが欠けている古い記録はその日の履歴から補う
           if(!(Number(r.ftp)>0)&&day.date)r.ftp=ftpOnDateFrom(a.ftpHistory,day.date,a.currentFtpW);
+          // 1.3で取り込んだ過去分の修正（1回だけ）: RIDE LOG にFTPの記録が無い時期のライドは、
+          // 今のFTPではなく、intervals.icu が当時使っていたFTPで計算する
+          if(!d.meta.ftpFix14&&r.source==="icu"&&Number(r.icuFtp)>0&&day.date&&(!firstFtpDate||day.date<firstFtpDate))
+            r.ftp=Math.round(Number(r.icuFtp));
         });
       });
     });
+    d.meta.ftpFix14=true;
     return d;
   },
   save(){
@@ -736,7 +846,10 @@ const app={
   rideValid(r){ return r&&Number(r.np)>0&&Number(r.minutes)>0&&Number(r.ftp)>0; },
   rideIF(r){ return this.rideValid(r)?Number(r.np)/Number(r.ftp):null; },
   // TSS = (秒数 × NP × IF) / (FTP × 3600) × 100
+  // パワーが無いライド（パワーメーターの電池切れ等）は、intervals.icu が心拍から推定した負荷で代用する
+  rideEstimated(r){ return !!(r&&!this.rideValid(r)&&r.source==="icu"&&Number(r.icuTss)>0&&Number(r.minutes)>0); },
   rideTSS(r){
+    if(this.rideEstimated(r))return Number(r.icuTss);
     if(!this.rideValid(r))return null;
     const sec=Number(r.minutes)*60, np=Number(r.np), ftp=Number(r.ftp);
     return (sec*np*(np/ftp))/(ftp*3600)*100;
@@ -744,9 +857,18 @@ const app={
   rideMinutes(day){ return this.rideList(day).reduce((t,r)=>t+(Number(r.minutes)>0?Number(r.minutes):0),0); },
   // その日のTSS合計。ライド記録が1件も無ければ null(=データ無し。0とは区別する)
   dayTSS(day){
-    const rs=this.rideList(day).filter(r=>this.rideValid(r));
-    return rs.length?rs.reduce((t,r)=>t+this.rideTSS(r),0):null;
+    const rs=this.rideList(day).map(r=>this.rideTSS(r)).filter(t=>t!=null);
+    return rs.length?rs.reduce((t,x)=>t+x,0):null;
   },
+  /* 自転車のアクティビティかどうか（散歩・ラン・筋トレなどは取り込まない）。
+     種類が空の記録（手入力や古い取り込み）は自転車として扱う。 */
+  isCycling(type){
+    const t=String(type||"");
+    return !t||/Ride$|^Velomobile$|^Handcycle$|Cycl|Bike/i.test(t);
+  },
+  ACT_JP:{Walk:"散歩",Run:"ランニング",VirtualRun:"ランニング",TrailRun:"ランニング",Hike:"ハイキング",WeightTraining:"筋トレ",
+    Workout:"ワークアウト",Swim:"スイム",Yoga:"ヨガ",Elliptical:"エリプティカル",Rowing:"ローイング",Other:"その他"},
+  actLabel(type){ return this.ACT_JP[type]||String(type||"その他"); },
   weekTSS(wk){
     let sum=0,has=false;
     (wk&&wk.days?wk.days:[]).forEach(d=>{ const t=this.dayTSS(d); if(t!=null){sum+=t;has=true;} });
@@ -778,22 +900,36 @@ const app={
       const tss=tssByDate[cur]||0;
       ctl=prevCtl+(tss-prevCtl)/42;
       atl=prevAtl+(tss-prevAtl)/7;
-      rows.push({date:cur,tss:tss,ctl:ctl,atl:atl,tsb:prevCtl-prevAtl,hasData:tssByDate[cur]!=null});
+      rows.push({date:cur,tss:tss,ctl:ctl,atl:atl,tsb:prevCtl-prevAtl,base:prevCtl,hasData:tssByDate[cur]!=null});
       cur=this.addDays(cur,1);
     }
     this._pmcCache={stamp:this._dataStamp,rows:rows};
     return rows;
   },
   pmcOn(date){ return this.pmcSeries().find(r=>r.date===date)||null; },
+  // その日のCTL。記録開始より前の日付は、開始時の値（初期値。無ければ0）を返す
+  ctlOn(date){
+    const s=this.pmcSeries(); if(!s.length)return null;
+    if(date<s[0].date){ const sd=this.data.athlete.pmcSeed||{}; return Number(sd.ctl)>0?Number(sd.ctl):0; }
+    const r=this.pmcOn(date); return r?r.ctl:null;
+  },
   /* 週の集計。レビュー表示と気づき判定の両方がここを通る(数値がずれないように) */
   weekAgg(wk){
     if(!wk||!wk.days||!wk.days.length)return null;
     let total=0,done=0,min=0,dist=0,stretchN=0,strengthN=0,hi=0,hiDates=[];
+    let due=0,dueDone=0,shortN=0;
+    const comp={ok:0,part:0,off:0,miss:0};
+    const today=this.todayStr();
     const rpes=[],conds=[],sleeps=[],weights=[],gaps=[],rpeByMenu={};
     wk.days.forEach(d=>{
       let dayHi=false;
       (d.sessions||[]).forEach(s=>{
         total++;
+        const isDone=!!(s.actual&&s.actual.done);
+        // 達成率は「今日までに予定していた分」で数える（今日の分は、実施済みのときだけ数える）
+        if(d.date<today||(d.date===today&&isDone)){ due++; if(isDone)dueDone++; }
+        const c=this.compliance(s,d.date); if(c)comp[c.level]++;
+        if(isDone&&s.actual.short)shortN++;
         if(s.actual&&s.actual.done){
           done++;
           const m=this.menuById(s.menuId);
@@ -816,10 +952,50 @@ const app={
       if(dl.strength)strengthN++;
     });
     const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
-    return {wk:wk,start:wk.weekStartDate,total:total,done:done,pct:total?Math.round(done/total*100):null,
+    const endDate=wk.days[wk.days.length-1].date;
+    const end=this.pmcOn(endDate<=today?endDate:today)||this.pmcOn(endDate);   // 進行中の週は今日時点
+    const before=end?this.ctlOn(this.addDays(end.date,-7)):null;   // 7日前（終わった週なら前週の日曜）のCTL
+    return {wk:wk,start:wk.weekStartDate,total:total,done:done,due:due,dueDone:dueDone,
+      pct:due?Math.round(dueDone/due*100):null,comp:comp,shortN:shortN,
+      inProgress:(wk.weekStartDate<=today&&endDate>=today),future:wk.weekStartDate>today,
       min:min,dist:dist,rpes:rpes,rpe:avg(rpes),cond:avg(conds),sleep:avg(sleeps),weight:avg(weights),
       stretchN:stretchN,strengthN:strengthN,hi:hi,hiDates:hiDates,gaps:gaps,rpeByMenu:rpeByMenu,
-      tss:this.weekTSS(wk),end:this.pmcOn(wk.days[wk.days.length-1].date)};
+      tss:this.weekTSS(wk),end:end,
+      // CTLの増え方（直近7日あたり）。7日前のCTLが分かる場合だけ出す
+      ramp:(end&&before!=null&&wk.weekStartDate<=today)?end.ctl-before:null};
+  },
+  /* ===================================================================
+     達成度（予定に対してどれだけできたか）
+     TrainingPeaks の色分けと同じ基準:
+       緑 80〜120% ／ 黄 50〜79%・121〜150% ／ 橙 それ以外 ／ 赤 未実施
+     インターバル系は本数、連続系は時間で比べる。
+     =================================================================== */
+  sessPlanMin(s,useShort){
+    const m=this.menuById(s.menuId); if(!m)return null;
+    const p=(useShort&&s.short)?s.short:(s.planned||{});
+    return Number(p.totalMin)>0?Number(p.totalMin):this.plannedMinutes(m,p);
+  },
+  compliance(s,date){
+    const m=this.menuById(s.menuId); if(!m)return null;
+    const a=s.actual||{}, p=s.planned||{};
+    if(!a.done)return date<this.todayStr()?{level:"miss",label:"未実施",color:"var(--red)",ratio:0}:null;
+    let ratio=null;
+    if(m.st.type==="i"){
+      const ps=this.setsNum(p.sets!=null?p.sets:m.st.sets), as=this.setsNum(a.setsCompleted);
+      if(ps&&as)ratio=as/ps*100;
+    }else{
+      const pm=Number(p.durationMin)||null, am=Number(a.durationMin)||null;
+      if(pm&&am)ratio=am/pm*100;
+    }
+    if(ratio==null)return {level:"ok",label:"実施",color:"var(--green)",ratio:null};
+    if(ratio>=80&&ratio<=120)return {level:"ok",label:"予定どおり",color:"var(--green)",ratio:ratio};
+    if(ratio>=50&&ratio<=150)return {level:"part",label:ratio<80?"一部実施":"予定より多め",color:"var(--z3)",ratio:ratio};
+    return {level:"off",label:ratio<50?"半分未満":"予定を大きく超過",color:"var(--z4)",ratio:ratio};
+  },
+  compChip(s,date){
+    const c=this.compliance(s,date); if(!c)return "";
+    return '<span class="comp-chip" style="border-color:'+c.color+';color:'+c.color+'">'+c.label
+      +(c.ratio!=null&&c.level!=="miss"?' '+Math.round(c.ratio)+'%':'')+'</span>';
   },
   /* 週のゾーン滞在時間を合算して強度分布を出す */
   weekZones(wk){
@@ -840,6 +1016,24 @@ const app={
     }));
     return {ef:efw?ef/efw:null, decoupling:dcw?dc/dcw:null};
   },
+  /* ===================================================================
+     調子（TSB）の読み方
+     intervals.icu にならい、TSBを体力（CTL）に対する割合で区分する。
+     絶対値の基準（-20で危険など）は CTL が100前後の人向けで、体力が低い間は当てはまらないため。
+     CTL が BASE_CTL 未満の間は割合が極端になるので「立ち上げ中」として判定しない。
+     =================================================================== */
+  BASE_CTL:15, RAMP_MAX:8,
+  formStatus(p){
+    if(!p)return null;
+    const base=p.base!=null?p.base:p.ctl;
+    if(base<this.BASE_CTL)return {key:"base",label:"立ち上げ中",color:"var(--sub)",pct:null};
+    const pct=p.tsb/base*100;
+    if(pct<-30)return {key:"risk",label:"疲労が大きい",color:"var(--red)",pct:pct};
+    if(pct<-10)return {key:"optimal",label:"ちょうどよい負荷",color:"var(--green)",pct:pct};
+    if(pct<5)return {key:"grey",label:"横ばい",color:"var(--sky)",pct:pct};
+    if(pct<=20)return {key:"fresh",label:"疲れが抜けている",color:"var(--sky)",pct:pct};
+    return {key:"transition",label:"休みが多め",color:"var(--orange)",pct:pct};
+  },
   raceDaysLeft(fromDate){
     const r=this.data.athlete.targetRace;
     if(!r||!r.date)return null;
@@ -854,9 +1048,11 @@ const app={
   menuById(id){ return this.data.menus.find(m=>m.id===id); },
   zoneById(id){ return this.data.zones.find(z=>z.id===id); },
   specText(m,p){ // planned仕様の文字列
-    if(m.st.type==="c") return (p&&p.durationMin?p.durationMin:m.st.wMin+"–"+m.st.wMax)+"分 連続";
+    const tot=(p&&Number(p.totalMin)>0)?" ／ 全体"+Number(p.totalMin)+"分":"";
+    if(m.st.type==="c") return (p&&p.durationMin?p.durationMin:m.st.wMin+"–"+m.st.wMax)+"分 連続"
+      +((p&&Number(p.totalMin)>Number(p.durationMin))?tot:"");
     const w=p&&p.workMin?p.workMin:(m.st.wMin+"–"+m.st.wMax), s=p&&p.sets?p.sets:m.st.sets, r=p&&p.restMin!=null?p.restMin:m.st.rest;
-    return w+"分 × "+s+"本 (レスト"+r+"分)";
+    return w+"分 × "+s+"本 (レスト"+r+"分)"+tot;
   },
   // 予定（または短縮版）の所要時間（分）。本数が "2-3" のような幅なら少ない方で数える
   plannedMinutes(m,p){
@@ -880,7 +1076,7 @@ const app={
      =================================================================== */
   autoMatchDay(day){
     if(!day||!day.date)return 0;
-    const rides=this.rideList(day).filter(r=>r.source==="icu"&&Number(r.minutes)>0);
+    const rides=this.rideList(day).filter(r=>r.source==="icu"&&Number(r.minutes)>0&&this.isCycling(r.actType));
     if(!rides.length)return 0;
     const open=(day.sessions||[]).filter(s=>this.menuById(s.menuId)&&!(s.actual&&s.actual.done));
     if(!open.length)return 0;
@@ -890,13 +1086,14 @@ const app={
     open.forEach(s=>{
       if(!s.actual)s.actual={};
       const m=this.menuById(s.menuId), p=s.planned||{};
-      const planMin=this.plannedMinutes(m,p);
-      const useShort=!!(s.short&&single&&planMin&&rideMin<planMin*0.75);
+      const planMin=this.estTotalMin(m,p,false);        // ウォームアップ・クールダウン込みの見積もり
+      // 「今日は短縮版で行う」を選んでいた場合と、ライドが予定より明らかに短い場合は、短縮版で実施とする
+      const useShort=!!(s.short&&(s.useShort||(single&&planMin&&rideMin<planMin*0.75)));
       s.actual.done=true; s.actual.auto=true;
       if(useShort)s.actual.short=true;
       this.stampDone(s,day.date);
       if(s.actual.durationMin==null)
-        s.actual.durationMin=single?rideMin:(useShort?this.plannedMinutes(m,s.short):planMin);
+        s.actual.durationMin=single?rideMin:this.sessPlanMin(s,useShort);
       if(s.actual.setsCompleted==null&&m.st.type==="i"){
         const n=this.setsNum(useShort?s.short.sets:p.sets);
         if(n)s.actual.setsCompleted=n;
@@ -984,7 +1181,7 @@ const app={
         +'</select></div>';
     }
     h+='</div><label>事情・条件（任意）</label><input id="availNote" value="'+this.esc(av.note||"")+'" placeholder="例: 平日は室内のZwiftのみ。木曜は当直明け" onchange="app.availSet(-1,this.value)">'
-      +'<div class="flexb mt8" style="font-size:.76rem;color:var(--sub)"><span>'+(filled?'合計 <b style="color:var(--orange)">'+this.fmtMin(total)+'</b>（サマリーに入ります）':'未入力の日は「指定なし」としてAIに伝えます')+'</span>'
+      +'<div class="flexb mt8" style="font-size:.78rem;color:var(--sub)"><span>'+(filled?'合計 <b style="color:var(--orange)">'+this.fmtMin(total)+'</b>（サマリーに入ります）':'未入力の日は「指定なし」としてAIに伝えます')+'</span>'
       +'<button class="btn-ghost btn-sm" onclick="app.availCopyPrev()">前回の入力をコピー</button></div>';
     box.innerHTML=h;
   },
@@ -1004,10 +1201,197 @@ const app={
     this.save(); this.renderAvail();
   },
   /* 短縮版（時間が取れない日のための軽い版）の表示 */
-  shortHtml(m,s){
+  shortHtml(m,s,full){
     if(!s||!s.short)return "";
-    return '<div class="spec" style="color:var(--sky)">⏱ 時間がない日: '+this.esc(this.specText(m,s.short))
-      +(s.short.note?' ｜ '+this.esc(s.short.note):'')+'</div>';
+    const head='<div class="spec" style="color:var(--sky)">⏱ '+(s.useShort?'<b>今日は短縮版で行う</b>: ':'時間がない日: ')+this.esc(this.specText(m,s.short));
+    if(full)return head+'</div>'+(s.short.note?'<div class="short-note">'+this.noteHtml(s.short.note)+'</div>':'');
+    return head+(s.short.note?' ｜ '+this.esc(s.short.note):'')+'</div>';
+  },
+  /* メモの文章を手順として読みやすくする。
+     「Zwift 150-160W。ウォームアップ10分→本編→クールダウン10分」のように「→」で
+     つないだ文は、番号つきの手順に分ける。それ以外の文はそのまま1行ずつ出す。 */
+  noteHtml(note){
+    const txt=String(note||"").trim(); if(!txt)return "";
+    let h="";
+    txt.split("。").map(x=>x.trim()).filter(Boolean).forEach((sn,i)=>{
+      if(sn.indexOf("→")>=0){
+        h+='<ol class="steps">'+sn.split("→").map(x=>x.trim()).filter(Boolean).map(x=>'<li>'+this.esc(x)+'</li>').join("")+'</ol>';
+      }else h+='<div class="note-s'+(i===0?' note-lead':'')+'">'+this.esc(sn)+'</div>';
+    });
+    return '<div class="note-box">'+h+'</div>';
+  },
+
+  /* ===================================================================
+     予定の負荷の見積もり（予定TSS）と、CTLの見通し
+     予定TSS = Σ（時間 × 強度の2乗 × 100）。強度はメニューの %FTP の中央値。
+     ウォームアップ・クールダウン・レストは FTPの50% として数える。
+     あくまで目安（実績のTSSはライドのNPから計算する）。
+     =================================================================== */
+  menuPct(m){   // 本編の強度（%FTP）
+    if(m.pMin===0)return (m.pMax||55)*0.85;
+    return (m.pMin+(m.pMax==null?m.pMin+20:m.pMax))/2;
+  },
+  // 予定を「本編」と「それ以外」に分ける。totalMin（全体の時間）があれば、差をウォームアップ・クールダウンとみなす
+  sessParts(m,p){
+    p=p||{};
+    if(m.st.type==="c"){
+      const d=Number(p.durationMin)||m.st.wMin, total=Number(p.totalMin)>d?Number(p.totalMin):d;
+      return {work:d,total:total,sets:1,workMin:d,rest:0,warm:(total-d)/2};
+    }
+    const w=Number(p.workMin)||m.st.wMin, n=this.setsNum(p.sets!=null?p.sets:m.st.sets)||1;
+    const r=p.restMin!=null?Number(p.restMin):m.st.rest, core=w*n+r*(n-1);
+    const total=Number(p.totalMin)>core?Number(p.totalMin):core;
+    return {work:w*n,total:total,sets:n,workMin:w,rest:r,warm:(total-core)/2};
+  },
+  sessTSS(m,p){
+    const x=this.sessParts(m,p), f=Math.min(1.6,this.menuPct(m)/100);
+    return (x.work/60*f*f+(x.total-x.work)/60*0.25)*100;
+  },
+  // 使える時間と比べるための「その日にかかる時間」。全体の時間が無いインターバル系は、ウォームアップとクールダウンを足して見積もる
+  estTotalMin(m,p,isShort){
+    p=p||{};
+    if(Number(p.totalMin)>0)return Number(p.totalMin);
+    const x=this.sessParts(m,p);
+    return m.st.type==="c"?x.total:Math.round(x.total+(isShort?10:20));
+  },
+  dayPlannedTSS(day,onlyOpen){
+    return (day&&day.sessions?day.sessions:[]).reduce((t,s)=>{
+      const m=this.menuById(s.menuId); if(!m)return t;
+      if(onlyOpen&&s.actual&&s.actual.done)return t;
+      return t+this.sessTSS(m,s.planned);
+    },0);
+  },
+  /* 予定どおりにこなした場合のCTLの見通し。
+     今日までは実績、明日以降は「未実施の予定の見積もりTSS」で計算する。
+     override（{日付:TSS}）で、取り込む前のプランを仮に当てはめられる。 */
+  ctlOutlook(mon,override){
+    const today=this.todayStr(), sun=this.addDays(mon,6);
+    if(sun<today)return null;
+    const p0=this.pmcOn(today), seed=this.data.athlete.pmcSeed||{};
+    let ctl=p0?p0.ctl:(Number(seed.ctl)>0?Number(seed.ctl):0);
+    const plan={};
+    this.data.weeks.forEach(w=>(w.days||[]).forEach(d=>{ if(d.date>=today)plan[d.date]=this.dayPlannedTSS(d,true); }));
+    Object.keys(override||{}).forEach(k=>{ if(k>today)plan[k]=override[k]; });
+    ctl+=(plan[today]||0)/42;                          // 今日の残りの予定もこなす前提
+    const at={}; at[today]=ctl;
+    let cur=this.addDays(today,1), guard=0;
+    while(cur<=sun&&guard++<90){ ctl+=((plan[cur]||0)-ctl)/42; at[cur]=ctl; cur=this.addDays(cur,1); }
+    const before=this.addDays(mon,-1);
+    const start=before>=today?at[before]:((this.pmcOn(before)||{}).ctl);
+    const planTss=[0,1,2,3,4,5,6].reduce((t,i)=>{ const d=this.addDays(mon,i);
+      if(override&&override[d]!=null&&d>today)return t+override[d];
+      const y=this._dayOf(d); return t+(y&&y.day?this.dayPlannedTSS(y.day,false):0); },0);
+    return {planTss:planTss,start:start!=null?start:0,end:at[sun],ramp:at[sun]-(start!=null?start:0)};
+  },
+  outlookHtml(o){
+    if(!o)return "";
+    const hot=o.ramp>this.RAMP_MAX;
+    return '<div class="outlook" style="'+(hot?'color:var(--orange)':'')+'">予定TSS 約'+Math.round(o.planTss)
+      +' ／ このとおりにこなすと、週末のCTLは約'+Math.round(o.end*10)/10+'（1週間で '+(o.ramp>=0?"+":"")+Math.round(o.ramp*10)/10+'）'
+      +(hot?'<br>⚠ 増やしすぎの目安（週 +'+this.RAMP_MAX+'）を超えます。':'')+'</div>';
+  },
+  /* メニューの形を帯グラフで見せる（幅＝時間、高さ＝強度）。
+     ウォームアップ・クールダウンは、全体の時間（totalMin）がある場合だけ描く。 */
+  workoutBarHtml(m,p){
+    const x=this.sessParts(m,p), z=this.zoneById(m.zone), pct=this.menuPct(m);
+    const H=v=>Math.round(Math.max(0.16,Math.min(1,v/130))*38);
+    const blk=(min,v,col)=>min>0?'<i style="flex:'+Math.max(min,0.6)+';height:'+H(v)+'px;background:'+col+'"></i>':'';
+    let b=blk(x.warm,50,"var(--z1)");
+    for(let i=0;i<x.sets;i++){ b+=blk(x.workMin,pct,z.color); if(i<x.sets-1)b+=blk(x.rest,45,"var(--z1)"); }
+    b+=blk(x.warm,50,"var(--z1)");
+    const hasTotal=p&&Number(p.totalMin)>0;
+    return '<div class="wbar">'+b+'</div><div class="wbar-cap">'
+      +(hasTotal||m.st.type==="c"?'全体 '+Math.round(x.total)+'分':'本編 '+Math.round(x.total)+'分（ウォームアップ・クールダウンは別）')
+      +' ／ 予定TSS 約'+Math.round(this.sessTSS(m,p))+'</div>';
+  },
+
+  /* ===================================================================
+     時間が足りない日・予定を動かしたい日
+     =================================================================== */
+  // 使える時間 T 分に収まる短縮版を、同じメニュー・同じ強度のまま計算する
+  autoShort(m,p,T){
+    p=p||{};
+    const W="Zwift "+this.watts(m.pMin,m.pMax).replace("–","-")+"。";
+    if(m.st.type==="c"){
+      const d=Math.max(10,Math.min(T,Number(p.durationMin)||T));
+      return {durationMin:d,totalMin:d,auto:true,note:W+d+"分だけ。強度は変えない"};
+    }
+    const work=Number(p.workMin)||m.st.wMin, rest=p.restMin!=null?Number(p.restMin):m.st.rest;
+    const maxSets=this.setsNum(p.sets!=null?p.sets:m.st.sets)||1;
+    const warm=T<40?5:10, cool=warm, room=T-warm-cool;
+    let n=Math.min(maxSets,Math.floor((room+rest)/(work+rest))), w=work;
+    if(n<1){ n=1; w=Math.max(Math.min(work,room),Math.min(work,3)); }   // 1本も入らなければ、1本を短くする
+    const total=Math.round(warm+w*n+rest*(n-1)+cool);
+    return {workMin:w,sets:n,restMin:rest,totalMin:total,auto:true,
+      note:W+"ウォームアップ"+warm+"分→"+w+"分×"+n+"本"+(n>1?"（間に"+rest+"分）":"")+"→クールダウン"+cool+"分"};
+  },
+  shortenDialog(date,si){
+    const x=this._dayOf(date); if(!x||!x.day)return;
+    const s=x.day.sessions[si], m=s?this.menuById(s.menuId):null; if(!m)return;
+    this._shortPick=null;
+    let h='<p style="font-size:.86rem"><b>'+this.esc(m.name)+'</b>　予定: '+this.esc(this.specText(m,s.planned))+'</p>'
+      +'<p style="font-size:.84rem;color:var(--sub)">今日使える時間を選んでください。同じメニュー・同じ強度のまま、収まる長さに縮めます。</p>'
+      +'<div class="row">'+[20,30,45,60].map(t=>'<button class="btn-s" onclick="app.shortenPick(\''+date+'\','+si+','+t+')">'+t+'分</button>').join("")+'</div>';
+    if(s.short&&!s.short.auto)h+='<button class="btn-ghost mt8" style="width:100%" onclick="app.shortenPick(\''+date+'\','+si+',0)">用意してある短縮版を使う（'+this.esc(this.specText(m,s.short))+'）</button>';
+    h+='<div id="shortPrev" class="mt8"></div>';
+    this.openModal("今日は時間が足りない",h,()=>{
+      if(!this._shortPick){ this.mErr("時間を選んでください"); return false; }
+      if(this._shortPick!=="keep")s.short=this._shortPick;
+      s.useShort=true; x.wk.lastModified=Date.now(); this.save(); this.rerender();
+    },"この内容で行う");
+  },
+  shortenPick(date,si,T){
+    const x=this._dayOf(date); const s=x.day.sessions[si], m=this.menuById(s.menuId);
+    const sp=T?this.autoShort(m,s.planned,T):s.short;
+    this._shortPick=T?sp:"keep";
+    document.getElementById("mErr").textContent="";
+    document.getElementById("shortPrev").innerHTML='<div class="card" style="margin:0"><b style="font-size:.9rem;color:var(--sky)">⏱ '+this.esc(this.specText(m,sp))+'</b>'
+      +this.workoutBarHtml(m,sp)+this.noteHtml(sp.note)+'</div>';
+  },
+  // 未実施のメニューを別の日に移す
+  moveDialog(date,si){
+    const x=this._dayOf(date); if(!x||!x.day)return;
+    const s=x.day.sessions[si], m=s?this.menuById(s.menuId):null; if(!m)return;
+    const today=this.todayStr(); let h='<p style="font-size:.86rem"><b>'+this.esc(m.name)+'</b>（'+this.fmtMD(date)+'）を、どの日に移しますか？</p><div class="move-list">';
+    for(let i=0;i<=7;i++){
+      const d=this.addDays(today,i); if(d===date)continue;
+      const y=this._dayOf(d), n=y&&y.day?y.day.sessions.length:0;
+      const av=this.availOf(this.weekOf(d)), lim=av?av.mins[(new Date(d+"T00:00:00").getDay()+6)%7]:null;
+      h+='<button class="btn-ghost" onclick="app.moveSession(\''+date+'\','+si+',\''+d+'\')"><b>'+this.fmtMD(d)+'（'+DAYS_JP[new Date(d+"T00:00:00").getDay()]+'）'+(i===0?' 今日':i===1?' 明日':'')+'</b>'
+        +'<span>'+(lim==null?'':(Number(lim)===0?'<em style="color:var(--red)">不可</em> ':'使える時間 '+this.fmtMin(Number(lim))+' '))+(n?'予定'+n+'件あり':'予定なし')+'</span></button>';
+    }
+    h+='</div>';
+    this.openModal("別の日に移す",h,()=>{},"閉じる");
+  },
+  moveSession(from,si,to){
+    const src=this._dayOf(from); if(!src||!src.day)return;
+    const s=src.day.sessions[si]; if(!s||(s.actual&&s.actual.done))return;
+    this.ensureWeek(to,true);
+    const dst=this._dayOf(to); if(!dst||!dst.day)return;
+    src.day.sessions.splice(si,1); delete s.useShort;
+    dst.day.sessions.push(s);
+    const matched=this.autoMatchDay(dst.day);          // 移した先にすでにライドがあれば照合する
+    src.wk.lastModified=dst.wk.lastModified=Date.now(); this.save();
+    this.closeModal(); this.rerender();
+    this.notice(this.fmtMD(to)+"（"+DAYS_JP[new Date(to+"T00:00:00").getDay()]+"）に移しました。"+(matched?"<br>その日のライドと照合して、実施済みにしました。":""));
+  },
+  // いま表示している画面を描き直す（スクロール位置はそのまま）
+  rerender(){
+    const act=document.querySelector("nav button.active"), id=act?act.dataset.scr:"home";
+    ({home:()=>this.renderHome(),menu:()=>this.renderMenus(),plan:()=>this.renderPlan(),log:()=>this.renderLog(),
+      review:()=>this.renderReview(),set:()=>this.renderSettings()})[id]();
+  },
+  // その日の達成度（一番悪いものを代表にする）。まだこれからの予定がある日は出さない
+  dayComp(day){
+    if(!day||!(day.sessions||[]).length)return null;
+    const cs=day.sessions.filter(s=>this.menuById(s.menuId)).map(s=>this.compliance(s,day.date));
+    if(!cs.length||cs.some(c=>!c))return null;
+    for(const k of ["miss","off","part","ok"]){ const c=cs.find(x=>x.level===k); if(c)return c; }
+    return null;
+  },
+  dayCompMark(day){
+    const c=this.dayComp(day); if(!c)return "";
+    return '<span class="cal-ok" style="color:'+c.color+'">'+({ok:"✓",part:"△",off:"△",miss:"×"})[c.level]+'</span>';
   },
 
   /* ---------- ナビ ---------- */
@@ -1032,93 +1416,153 @@ const app={
 
   /* ---------- ホーム ---------- */
   renderHome(){
-    const a=this.data.athlete;
-    document.getElementById("d-ftp").innerHTML=a.currentFtpW+"<small>W</small>";
-    document.getElementById("d-wkg").textContent=(a.currentFtpW/a.currentWeightKg).toFixed(2);
-    const r=a.targetRace;
-    let days="--";
-    if(r&&r.date){ const dd=Math.ceil((new Date(r.date+"T00:00:00")-new Date(this.todayStr()+"T00:00:00"))/86400000); days=dd>=0?dd:0; }
-    document.getElementById("d-count").innerHTML=days+"<small>日</small>";
-    const today=this.todayStr();
-    document.getElementById("d-today").textContent=this.fmtMD(today)+"("+DAYS_JP[new Date(today+"T00:00:00").getDay()]+")";
-    // コンディション(PMC)
-    const p=this.pmcOn(today), warm=this.pmcWarmupDays();
-    let ph="";
-    // 休止中なら、再開の手順を一番上に出す
+    const a=this.data.athlete, today=this.todayStr();
+    const dow=d=>DAYS_JP[new Date(d+"T00:00:00").getDay()];
+    const r1=x=>Math.round(x*10)/10;
+    document.getElementById("d-today").textContent=this.fmtMD(today)+"("+dow(today)+")";
+
+    /* ---- 1) お知らせ（対応が必要なときだけ出す） ---- */
+    let top="";
+    if(this.safariWarnNeeded()){
+      top+='<div class="callout co-warn"><div class="ins-t">⚠ ホーム画面のアイコンから開いていません</div>'
+        +'<div style="font-size:.82rem">iPhoneのSafariは、7日間開かなかったサイトの保存データを消すことがあります。ホーム画面のアイコンから開いた場合は対象外です。</div>'
+        +'<details class="rd-wrap"><summary>ホーム画面のアイコンに移す手順</summary><ol style="font-size:.82rem;margin:6px 0 0 20px">'
+        +'<li>このまま「設定 → 書き出し」でバックアップを保存する</li><li>下の共有ボタン →「ホーム画面に追加」</li>'
+        +'<li>ホーム画面のアイコンから開く（最初は空です）</li><li>「設定 → 読み込み」でバックアップを読み込み、APIキーを登録し直す</li></ol></details>'
+        +'<div class="row mt8"><button class="btn-ghost btn-sm" onclick="app.nav(\'set\')">設定を開く</button>'
+        +'<button class="btn-ghost btn-sm" onclick="app.safariWarnSnooze()">30日間表示しない</button></div></div>';
+    }
+    // 休止中なら、再開の手順を出す
     const br=this.breakStatus();
     if(br&&br.paused){
       const fh=a.ftpHistory||[], lf=fh.length?fh[fh.length-1]:null;
-      ph+='<div class="callout co-cau" style="margin-top:14px"><div class="ins-t">⏸ 前回の記録から '+br.days+'日 空いています</div>'
-        +'<div style="font-size:.78rem;color:var(--sub);margin-bottom:6px">最後の記録: '+this.fmtYMD(br.last)+'。無理なく戻るための3ステップです。</div>'
-        +'<ol style="font-size:.8rem;margin:0 0 6px 20px">'
+      top+='<div class="callout co-cau"><div class="ins-t">⏸ 前回の記録から '+br.days+'日 空いています</div>'
+        +'<div style="font-size:.8rem;color:var(--sub);margin-bottom:6px">最後の記録: '+this.fmtYMD(br.last)+'。無理なく戻るための3ステップです。</div>'
+        +'<ol style="font-size:.82rem;margin:0 0 6px 20px">'
         +'<li><b>FTPを見直す</b> — 今のFTPは '+a.currentFtpW+'W'+(lf?'（'+this.fmtYMD(lf.date)+' 更新）':'（未測定）')+'。空いた後は以前の値だと強度が高すぎることがあります。最初の1〜2週は控えめに扱い、慣れたら測り直してください。</li>'
         +'<li><b>使える時間を入れてAIに相談する</b> — レビュー画面で曜日ごとの時間を選び、サマリーをコピーします。休止していたこともサマリーに入ります。</li>'
         +'<li><b>1週目は低強度を短く</b> — 回復走・エンデュランス走を20〜45分。強度より「回数」を優先します。</li></ol>'
         +'<div class="row"><button class="btn-ghost btn-sm" onclick="app.nav(\'set\')">FTPを確認</button>'
         +'<button class="btn-p btn-sm" onclick="app.nav(\'review\')">使える時間を入れる →</button></div></div>';
     }
-    // 実施済みなのにRPEが未入力のメニュー（Garminから自動で実施済みにしたもの等）
+    // 旧版で取り込まれた、自転車以外の記録
+    const nr=this.nonRideList();
+    if(nr.length){
+      top+='<div class="callout co-cau"><div class="ins-t">自転車以外の記録が '+nr.length+'件 入っています</div>'
+        +'<div style="font-size:.82rem">散歩やランニングなどが、以前の版でライドとして取り込まれています。予定メニューが誤って実施済みになっている可能性があります。</div>'
+        +'<button class="btn-p btn-sm mt8" onclick="app.nonRideDialog()">内容を見て整理する</button></div>';
+    }
+    // 実施済みなのにRPEが未入力のメニュー
     const rp=this.rpePending();
     if(rp.length){
-      ph+='<div class="callout co-info" style="cursor:pointer" onclick="app.logPickDate(\''+rp[rp.length-1].date+'\');app.nav(\'log\')">'
+      top+='<div class="callout co-info" style="cursor:pointer" onclick="app.logPickDate(\''+rp[rp.length-1].date+'\');app.nav(\'log\')">'
         +'✎ <b>RPE（きつさ）が未入力のメニューが '+rp.length+'件</b>あります（直近14日）。'
-        +'<div style="font-size:.74rem;color:var(--sub)">'+[...new Set(rp.map(x=>this.fmtMD(x.date)))].join("・")+' ／ タップで記録画面へ</div></div>';
+        +'<div style="font-size:.8rem;color:var(--sub)">'+[...new Set(rp.map(x=>this.fmtMD(x.date)))].join("・")+' ／ タップで記録画面へ</div></div>';
     }
+    document.getElementById("d-top").innerHTML=top;
+
+    /* ---- 2) 今日のメニュー（いちばん見る場所なので最初に置く） ---- */
+    const wk=this.data.weeks.find(w=>w.weekStartDate===this.weekOf(today));
+    const day=wk?wk.days.find(d=>d.date===today):null;
+    let html="";
+    if(day&&day.sessions.some(s=>this.menuById(s.menuId))){
+      day.sessions.forEach((s,si)=>{
+        const m=this.menuById(s.menuId); if(!m)return;
+        const z=this.zoneById(m.zone), done=!!(s.actual&&s.actual.done);
+        html+='<div class="sess today-sess" style="border-left:5px solid '+z.color+'"><div class="sess-top"><span class="sname"><span class="badge" style="background:'+z.color+'">'+z.id+'</span> '+this.esc(m.name)+'</span>'
+          +'<span class="done-chip '+(done?"done-yes":"done-no")+'">'+(done?(s.actual.short?"短縮版で実施":"実施済"):"未実施")+'</span></div>'
+          +'<div class="spec">'+this.specText(m,s.planned)+' ｜ <b style="color:var(--orange)">'+this.watts(m.pMin,m.pMax,this.sessionFtp(s,today))+'</b> ｜ ケイデンス'+m.cad+this.ftpNote(s,today)+'</div>'
+          +this.workoutBarHtml(m,s.planned)
+          +this.noteHtml(s.note)
+          +this.shortHtml(m,s,true)
+          +(done?'':'<div class="row mt8"><button class="btn-ghost btn-sm" onclick="app.shortenDialog(\''+today+'\','+si+')">⏱ 時間が足りない</button>'
+            +'<button class="btn-ghost btn-sm" onclick="app.moveDialog(\''+today+'\','+si+')">→ 別の日に移す</button></div>')
+          +'</div>';
+      });
+      html+='<button class="btn-p" style="width:100%" onclick="app.logPickDate(app.todayStr());app.nav(\'log\')">今日の記録を入力する →</button>';
+    }else{
+      let next=null;
+      for(let i=1;i<=14&&!next;i++){
+        const d=this.addDays(today,i), y=this._dayOf(d);
+        const q=y&&y.day?y.day.sessions.find(t=>this.menuById(t.menuId)&&!(t.actual&&t.actual.done)):null;
+        if(q)next={d:d,s:q,m:this.menuById(q.menuId)};
+      }
+      html='<div class="card">今日の予定はありません。'
+        +(next?'<div class="spec" style="margin-top:4px">次の予定: <b>'+this.fmtMD(next.d)+'（'+dow(next.d)+'）</b> '+this.esc(next.m.name)+' '+this.specText(next.m,next.s.planned)+'</div>'
+              :'<div class="spec" style="margin-top:4px">この先2週間の予定がありません。使える時間を入れて、AIにプランを相談できます。</div>'
+               +'<button class="btn-p btn-sm mt8" onclick="app.nav(\'review\')">使える時間を入れる →</button>')
+        +'</div>';
+    }
+    document.getElementById("d-sessions").innerHTML=html;
+
+    /* ---- 3) 今週の進捗 ---- */
+    let wh="今週のプランはまだありません。";
+    if(wk){
+      const A=this.weekAgg(wk), pct=A.total?Math.round(A.done/A.total*100):0;
+      let strip='<div class="wstrip">';
+      wk.days.forEach(d=>{
+        const c=this.dayComp(d), has=(d.sessions||[]).some(s=>this.menuById(s.menuId)), ride=this.rideList(d).length>0;
+        let mark="–", col="var(--line)";
+        if(c){ mark=({ok:"✓",part:"△",off:"△",miss:"×"})[c.level]; col=c.color; }
+        else if(has){ mark="●"; col="var(--sub)"; }          // これからの予定
+        else if(ride){ mark="＋"; col="var(--orange)"; }      // 予定外のライド
+        strip+='<div class="wcell'+(d.date===today?' wtoday':'')+'" onclick="app.logPickDate(\''+d.date+'\');app.nav(\'log\')"><span>'+d.day+'</span><b style="color:'+col+'">'+mark+'</b></div>';
+      });
+      strip+='</div>';
+      wh='<div class="flexb"><b>'+this.esc(wk.weekLabel||wk.weekStartDate)+'</b><span style="color:var(--sub);font-size:.82rem">'+A.done+' / '+A.total+' 件 実施'+(A.shortN?'（うち短縮版'+A.shortN+'）':'')+'</span></div>'
+        +strip
+        +'<div class="bar-bg"><div class="bar-fill" style="width:'+pct+'%"></div></div>'
+        +'<div style="font-size:.82rem;color:var(--sub)">'+(A.pct!=null?'今日までの達成率 '+A.pct+'%（'+A.dueDone+'/'+A.due+'）':'今週の予定はこれからです')
+        +' ｜ 実施合計 '+this.fmtMin(A.min)+(A.tss!=null?' ｜ TSS '+Math.round(A.tss):'')+'</div>'
+        +'<div class="wlegend">✓ 予定どおり　△ 一部・多め　× 未実施　● これから　＋ 予定外のライド</div>';
+    }
+    document.getElementById("d-week").innerHTML=wh;
+
+    /* ---- 4) コンディション ---- */
+    const p=this.pmcOn(today), warm=this.pmcWarmupDays();
+    let ph="";
     if(p){
-      const tsbCol=p.tsb>5?"var(--green)":(p.tsb<-20?"var(--red)":(p.tsb<-10?"var(--orange)":"var(--sky)"));
+      const fs=this.formStatus(p), ref=this.ctlOn(this.addDays(today,-7)), ramp=ref!=null?p.ctl-ref:null;
+      const n=v=>Math.abs(v)<10?r1(v):Math.round(v);     // 小さい数は小数1桁まで見せる
       ph+='<h2>コンディション</h2><div class="grid3">'
-        +'<div class="stat"><div class="num">'+Math.round(p.ctl)+'</div><div class="lbl">体力 CTL</div></div>'
-        +'<div class="stat"><div class="num">'+Math.round(p.atl)+'</div><div class="lbl">疲労 ATL</div></div>'
-        +'<div class="stat"><div class="num" style="color:'+tsbCol+'">'+(p.tsb>0?"+":"")+Math.round(p.tsb)+'</div><div class="lbl">調子 TSB</div></div></div>';
-      if(warm>0)ph+='<div class="callout co-warn" style="font-size:.76rem">記録期間が短いため、CTLはまだ立ち上がり途中です（あと'+warm+'日で安定）。設定画面で開始時のCTL/ATLを入れると、最初から実態に近い値になります。</div>';
+        +'<div class="stat"><div class="num">'+n(p.ctl)+'</div><div class="lbl">体力 CTL</div></div>'
+        +'<div class="stat"><div class="num">'+n(p.atl)+'</div><div class="lbl">疲労 ATL</div></div>'
+        +'<div class="stat"><div class="num" style="color:'+fs.color+'">'+(p.tsb>0?"+":"")+n(p.tsb)+'</div><div class="lbl">調子 TSB</div></div></div>'
+        +'<div class="cond-line"><b style="color:'+fs.color+'">'+fs.label+'</b>'
+        +(fs.pct!=null?'（TSBは体力の '+(fs.pct>0?"+":"")+Math.round(fs.pct)+'%）'
+                      :'（体力の数値がまだ小さいため、疲労の判定はしません。まずは回数を優先してください）')
+        +(ramp!=null?'<br>CTLの増え方: 直近7日で <b>'+(ramp>=0?"+":"")+r1(ramp)+'</b>（目安は +5〜8 まで）':'')+'</div>';
+      if(warm>0)ph+='<div class="callout co-info" style="font-size:.8rem">記録期間が短いため、CTLはまだ立ち上がり途中です（あと'+warm+'日で安定）。設定画面で開始時のCTL/ATLを入れると、最初から実態に近い値になります。</div>';
     }
-    // 直近の完了済みの週から、要対応の気づきだけを拾って先頭に出す
+    // 直近の週から、要対応の気づきだけを拾う
     const past=[...this.data.weeks].filter(w=>w.weekStartDate<=this.weekOf(today))
-      .sort((a,b)=>b.weekStartDate.localeCompare(a.weekStartDate));
+      .sort((x,y)=>y.weekStartDate.localeCompare(x.weekStartDate));
     if(past.length){
       const urgent=this.weekInsights(past[0].weekStartDate).filter(x=>x.level==="warn");
       if(urgent.length){
-        ph+='<h2>確認したいこと <span style="font-size:.72rem;color:var(--sub)">'+this.esc(past[0].weekLabel||"直近の週")+'</span></h2>'
+        ph+='<h2>確認したいこと <span style="font-size:.78rem;color:var(--sub)">'+this.esc(past[0].weekLabel||"直近の週")+'</span></h2>'
           +this.insightHtml(urgent,true)
           +'<button class="btn-ghost btn-sm" onclick="app.nav(\'review\')">レビューで詳しく見る →</button>';
       }
     }
     document.getElementById("d-pmc").innerHTML=ph;
-    const wk=this.data.weeks.find(w=>w.weekStartDate===this.weekOf(today));
-    const day=wk?wk.days.find(d=>d.date===today):null;
-    let html="";
-    if(day&&day.sessions.length){
-      day.sessions.forEach(s=>{
-        const m=this.menuById(s.menuId); if(!m)return;
-        const z=this.zoneById(m.zone);
-        html+='<div class="sess"><div class="sess-top"><span class="sname"><span class="badge" style="background:'+z.color+'">'+z.id+'</span> '+this.esc(m.name)+'</span>'
-          +'<span class="done-chip '+(s.actual&&s.actual.done?"done-yes":"done-no")+'">'+(s.actual&&s.actual.done?"実施済":"未実施")+'</span></div>'
-          +'<div class="spec">'+this.specText(m,s.planned)+' ｜ '+this.watts(m.pMin,m.pMax,this.sessionFtp(s,today))+' ｜ ケイデンス'+m.cad+this.ftpNote(s,today)+'</div>'
-          +(s.note?'<div class="spec">📝 '+this.esc(s.note)+'</div>':"")+this.shortHtml(m,s)+'</div>';
-      });
-      html+='<button class="btn-p btn-sm" onclick="app.logPickDate(app.todayStr());app.nav(\'log\')">今日の記録を入力する →</button>';
-    } else {
-      html='<div class="card">今日の予定はありません。'+(wk?"":"今週のプランがまだありません。「プラン」から作成できます。")+'</div>';
+
+    /* ---- 5) 基準値（毎日は変わらないので下に置く。レース未設定なら残り日数は出さない） ---- */
+    const tiles=['<div class="stat" onclick="app.nav(\'set\')" style="cursor:pointer"><div class="num">'+a.currentFtpW+'<small>W</small></div><div class="lbl">FTP</div></div>',
+      '<div class="stat" onclick="app.nav(\'set\')" style="cursor:pointer"><div class="num">'+(a.currentFtpW/a.currentWeightKg).toFixed(2)+'</div><div class="lbl">W/kg</div></div>'];
+    const r=a.targetRace;
+    if(r&&r.date){
+      const dd=Math.ceil((new Date(r.date+"T00:00:00")-new Date(today+"T00:00:00"))/86400000);
+      tiles.push('<div class="stat"><div class="num">'+(dd>=0?dd:0)+'<small>日</small></div><div class="lbl">'+this.esc(r.name||"レース")+'まで</div></div>');
     }
-    document.getElementById("d-sessions").innerHTML=html;
-    // 週進捗
-    let wh="今週のプランはまだありません。";
-    if(wk){
-      let total=0,done=0;
-      wk.days.forEach(d=>{ d.sessions.forEach(s=>{ total++; if(s.actual&&s.actual.done)done++; }); });
-      const min=this.weekMinutes(wk);
-      const pct=total?Math.round(done/total*100):0;
-      wh='<div class="flexb"><b>'+this.esc(wk.weekLabel||wk.weekStartDate)+'</b><span style="color:var(--sub);font-size:.8rem">'+done+' / '+total+' セッション実施</span></div>'
-        +'<div class="bar-bg"><div class="bar-fill" style="width:'+pct+'%"></div></div>'
-        +'<div style="font-size:.78rem;color:var(--sub)">達成率 '+pct+'% ｜ 実施合計 '+this.fmtMin(min)+'</div>';
-    }
-    document.getElementById("d-week").innerHTML=wh;
-    // エクスポートリマインド
+    document.getElementById("d-stats").innerHTML='<h2>基準値</h2><div class="'+(tiles.length===3?"grid3":"grid2")+'">'+tiles.join("")+'</div>';
+
+    /* ---- 6) バックアップのお知らせ ---- */
     const le=this.data.lastExport;
-    const ed=le?Math.floor((new Date(this.todayStr()+"T00:00:00")-new Date(le+"T00:00:00"))/86400000):null;
+    const ed=le?Math.floor((new Date(today+"T00:00:00")-new Date(le+"T00:00:00"))/86400000):null;
     const el=document.getElementById("d-export");
-    el.innerHTML= le==null ? "📤 まだ一度もエクスポートしていません。週に1回、データを書き出して共有しましょう。（タップで設定へ）"
-      : "📤 前回のエクスポートから <b>"+ed+"日</b> "+(ed>=7?"— そろそろ書き出して共有しましょう（タップで設定へ）":"");
+    el.innerHTML= le==null ? "📤 まだ一度も書き出していません。週に1回、データを書き出してバックアップしましょう。（タップで設定へ）"
+      : "📤 前回の書き出しから <b>"+ed+"日</b> "+(ed>=7?"— そろそろ書き出してバックアップしましょう（タップで設定へ）":"");
     el.onclick=()=>this.nav("set");
     el.style.display=(le!=null&&ed<7)?"none":"block";
   },
@@ -1130,7 +1574,7 @@ const app={
     this.data.zones.forEach(z=>{
       zt+='<tr><td><span class="badge" style="background:'+z.color+'">'+z.id+'</span></td><td>'+z.name+'</td>'
         +'<td>'+(z.pMax==null?z.pMin+"%〜":(z.pMin===0?"〜"+z.pMax+"%":z.pMin+"–"+z.pMax+"%"))+'</td>'
-        +'<td style="color:var(--orange);font-weight:700">'+this.watts(z.pMin,z.pMax)+'</td><td>'+z.rpe+'</td><td style="font-size:.75rem">'+z.talk+'</td></tr>';
+        +'<td style="color:var(--orange);font-weight:700">'+this.watts(z.pMin,z.pMax)+'</td><td>'+z.rpe+'</td><td style="font-size:.78rem">'+z.talk+'</td></tr>';
     });
     document.getElementById("zoneTable").innerHTML=zt;
     let html="",cat="";
@@ -1141,7 +1585,7 @@ const app={
         +'<div class="m-head"><span class="m-name"><span class="badge" style="background:'+z.color+'">'+z.id+'</span> '+this.esc(m.name)
         +(m.custom?' <span class="tag" style="border-color:var(--sky);color:var(--sky)">追加</span>':"")+'</span>'
         +'<span class="m-watts">'+this.watts(m.pMin,m.pMax)+'</span></div>'
-        +'<div class="spec" style="font-size:.76rem;color:var(--sub)">'+this.specText(m)+' ｜ ケイデンス '+m.cad+'rpm ｜ 疲労度 '+"●".repeat(Math.ceil(m.fatigue/2))+'</div>'
+        +'<div class="spec" style="font-size:.78rem;color:var(--sub)">'+this.specText(m)+' ｜ ケイデンス '+m.cad+'rpm ｜ 疲労度 '+"●".repeat(Math.ceil(m.fatigue/2))+'</div>'
         +'<div class="menu-detail">'
         +'<dl class="kv"><dt>目的</dt><dd>'+this.esc(m.purpose)+'</dd>'
         +'<dt>生理学的効果</dt><dd>'+this.esc(m.effect)+'</dd>'
@@ -1180,8 +1624,9 @@ const app={
     sel.innerHTML=weeks.length?weeks.map(w=>'<option value="'+w.weekStartDate+'"'+(w.weekStartDate===this.curWeek?" selected":"")+'>'+this.esc(w.weekLabel||"")+' ('+this.fmtYMD(w.weekStartDate)+'〜)</option>').join(""):'<option value="">（まだ週がありません）</option>';
     const wk=this.data.weeks.find(w=>w.weekStartDate===this.curWeek);
     document.getElementById("planWeekMeta").innerHTML= wk?
-      '<div class="flexb"><span style="font-size:.8rem;color:var(--sub)">目標時間: '+(wk.targetHours||"-")+'h</span>'
-      +'<span><button class="btn-ghost btn-sm" onclick="app.editWeekMeta()">週の設定</button> <button class="btn-danger btn-sm" onclick="app.deleteWeek()">この週を削除</button></span></div>' : "";
+      '<div class="flexb"><span style="font-size:.82rem;color:var(--sub)">目標時間: '+(wk.targetHours||"-")+'h</span>'
+      +'<span><button class="btn-ghost btn-sm" onclick="app.editWeekMeta()">週の設定</button> <button class="btn-danger btn-sm" onclick="app.deleteWeek()">この週を削除</button></span></div>'
+      +this.planOutlookHtml(wk) : "";
     let html="";
     if(wk){
       wk.days.forEach((d,di)=>{
@@ -1192,11 +1637,15 @@ const app={
         d.sessions.forEach((s,si)=>{
           const m=this.menuById(s.menuId); if(!m)return;
           const z=this.zoneById(m.zone);
-          html+='<div class="sess"><div class="sess-top"><span class="sname"><span class="badge" style="background:'+z.color+'">'+z.id+'</span> '+this.esc(m.name)+'</span>'
-            +'<span><button class="btn-ghost btn-sm" onclick="app.editSession('+di+','+si+')">編集</button> <button class="btn-danger btn-sm" onclick="app.delSession('+di+','+si+')">削除</button></span></div>'
+          const c=this.compliance(s,d.date), isDone=!!(s.actual&&s.actual.done);
+          html+='<div class="sess"'+(c?' style="border-left:5px solid '+c.color+'"':'')+'><div class="sess-top"><span class="sname"><span class="badge" style="background:'+z.color+'">'+z.id+'</span> '+this.esc(m.name)+'</span>'
+            +this.compChip(s,d.date)+'</div>'
             +'<div class="spec">'+this.specText(m,s.planned)+' ｜ '+this.watts(m.pMin,m.pMax,this.sessionFtp(s,d.date))+this.ftpNote(s,d.date)+(s.note?' ｜ 📝 '+this.esc(s.note):"")+'</div>'
             +this.shortHtml(m,s)
-            +((s.actual&&s.actual.done)?'<div class="spec" style="color:var(--green)">✓ 実施済'+(s.actual.short?'（短縮版）':'')+'</div>':'')+'</div>';
+            +(isDone&&s.actual.short?'<div class="spec" style="color:var(--sky)">短縮版で実施</div>':'')
+            +'<div class="sess-btns"><button class="btn-ghost btn-sm" onclick="app.editSession('+di+','+si+')">編集</button>'
+            +(isDone?'':'<button class="btn-ghost btn-sm" onclick="app.moveDialog(\''+d.date+'\','+si+')">別の日に移す</button>')
+            +'<button class="btn-danger btn-sm" onclick="app.delSession('+di+','+si+')">削除</button></div></div>';
         });
         html+='</div></div>';
       });
@@ -1204,6 +1653,15 @@ const app={
     document.getElementById("planDays").innerHTML=html;
   },
   selectWeek(v){ this.curWeek=v||null; this.renderPlan(); },
+  // 週の予定の負荷の見積もり。これからの週は、こなした場合のCTLの見通しも出す
+  planOutlookHtml(wk){
+    const plan=wk.days.reduce((t,d)=>t+this.dayPlannedTSS(d,false),0);
+    if(!(plan>0))return "";
+    const o=this.ctlOutlook(wk.weekStartDate);
+    if(o)return this.outlookHtml(o);
+    const act=this.weekTSS(wk);
+    return '<div class="outlook">予定TSS 約'+Math.round(plan)+(act!=null?' ／ 実績TSS '+Math.round(act):'')+'</div>';
+  },
   renderMonth(){
     if(!this.calMonth)this.calMonth=this.todayStr().slice(0,7);
     const [y,mo]=this.calMonth.split("-").map(Number);
@@ -1228,7 +1686,7 @@ const app={
           const m=this.menuById(s.menuId); const z=m?this.zoneById(m.zone):null;
           return '<span class="cal-dot" style="background:'+(z?z.color:"var(--sub)")+'"></span>';
         }).join("")+'</div>';
-        if(day.sessions.every(s=>s.actual&&s.actual.done))ok='<span class="cal-ok">✓</span>';
+        ok=this.dayCompMark(day);
       }
       html+='<div class="cal-cell'+(out?" cal-out":"")+(dstr===today?" cal-today":"")+'" onclick="app.calDay(\''+dstr+'\')">'
         +'<span class="cd">'+dt.getDate()+'</span>'+ok+dots+'</div>';
@@ -1280,6 +1738,8 @@ const app={
     document.getElementById("mBody").innerHTML=bodyHtml;
     document.getElementById("mErr").textContent="";
     document.getElementById("mOK").textContent=okLabel||"OK";
+    // お知らせ（OK／閉じる だけの画面）にはキャンセルを出さない
+    document.getElementById("mCancel").classList.toggle("hidden",(okLabel||"OK")==="OK"||okLabel==="閉じる");
     // OKの処理の中で次の画面（結果のお知らせ等）を開いた場合は、それを閉じない
     document.getElementById("mOK").onclick=()=>{ const r=onOK(); if(r!==false&&this._modalSeq===seq)this.closeModal(); };
     document.getElementById("modalBg").classList.remove("hidden");
@@ -1287,8 +1747,10 @@ const app={
   closeModal(){ document.getElementById("modalBg").classList.add("hidden"); },
   mErr(msg){ document.getElementById("mErr").textContent=msg; },
   confirmModal(msg,onYes,okLabel){
-    this.openModal("確認",'<p style="font-size:.9rem">'+msg+'</p>',()=>{onYes();},okLabel||"実行する");
+    this.openModal(okLabel==="OK"?"お知らせ":"確認",'<p style="font-size:.9rem">'+msg+'</p>',()=>{onYes();},okLabel||"実行する");
   },
+  // 結果を知らせるだけの画面（ブラウザ標準の alert の代わり。見た目を他の画面とそろえる）
+  notice(msg){ this.confirmModal(msg,()=>{},"OK"); },
 
   newWeekDialog(){
     this.openModal("新しい週を作成",
@@ -1424,18 +1886,21 @@ const app={
         html+='<div class="card"><div class="flexb"><b><span class="badge" style="background:'+z.color+'">'+z.id+'</span> '+this.esc(m.name)+'</b>'
           +'<label style="margin:0;display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--txt)"><input type="checkbox" style="width:22px;height:22px" '+(a.done?"checked":"")+' onchange="app.logSet(\''+date+'\','+si+',\'done\',this.checked)"> 実施した</label></div>'
           +'<div class="spec" style="font-size:.78rem;color:var(--sub)">予定: '+this.specText(m,s.planned)+' ｜ '+this.watts(m.pMin,m.pMax,this.sessionFtp(s,date))+this.ftpNote(s,date)+'</div>'
-          +(s.note?'<div class="spec" style="font-size:.78rem;color:var(--sub)">📝 '+this.esc(s.note)+'</div>':'')
-          +this.shortHtml(m,s)
+          +this.noteHtml(s.note)
+          +this.shortHtml(m,s,true)
           +((a.done&&(a.auto||a.short))?'<div class="mt8">'
             +(a.auto?'<span class="tag tag-auto">Garminのライドから自動で実施済み</span>':'')
             +(a.short?'<span class="tag tag-short">短縮版で実施</span>':'')+'</div>':'')
-          +((s.short&&!a.done)?'<button class="btn-ghost btn-sm mt8" style="border-color:var(--sky);color:var(--sky)" onclick="app.logShort(\''+date+'\','+si+')">⏱ 短縮版で実施した</button>':'')
-          +((a.done&&!a.rpe)?'<div style="font-size:.74rem;color:var(--orange);margin-top:6px">RPE（きつさ）が未入力です。覚えているうちに入れてください。</div>':'')
+          +(a.done?'':'<div class="row mt8">'
+            +(s.short?'<button class="btn-ghost btn-sm" style="border-color:var(--sky);color:var(--sky)" onclick="app.logShort(\''+date+'\','+si+')">⏱ 短縮版で実施した</button>'
+                     :'<button class="btn-ghost btn-sm" onclick="app.shortenDialog(\''+date+'\','+si+')">⏱ 時間が足りない</button>')
+            +'<button class="btn-ghost btn-sm" onclick="app.moveDialog(\''+date+'\','+si+')">→ 別の日に移す</button></div>')
+          +((a.done&&!a.rpe)?'<div class="rpe-warn" style="font-size:.8rem;color:var(--orange);margin-top:6px">RPE（きつさ）が未入力です。覚えているうちに入れてください。</div>':'')
           +'<div class="row mt8">'
           +'<div><label>実施時間 (分)</label><input type="number" inputmode="numeric" value="'+(a.durationMin??"")+'" onchange="app.logSet(\''+date+'\','+si+',\'durationMin\',this.value)"></div>'
           +(isC?"":'<div><label>完遂本数</label><input type="number" inputmode="numeric" value="'+(a.setsCompleted??"")+'" onchange="app.logSet(\''+date+'\','+si+',\'setsCompleted\',this.value)"></div>')
           +'<div><label>平均パワー (W)</label><input type="number" inputmode="numeric" value="'+(a.avgPowerW??"")+'" onchange="app.logSet(\''+date+'\','+si+',\'avgPowerW\',this.value)"></div>'
-          +'<div><label>RPE･きつさ (1-10)</label><input type="number" inputmode="numeric" min="1" max="10"'+((a.done&&!a.rpe)?' class="need"':'')+' value="'+(a.rpe??"")+'" onchange="this.classList.toggle(\'need\',!this.value);app.logSet(\''+date+'\','+si+',\'rpe\',this.value)"></div></div>'
+          +'<div><label>RPE･きつさ (1-10)</label><input type="number" inputmode="numeric" min="1" max="10"'+((a.done&&!a.rpe)?' class="need"':'')+' value="'+(a.rpe??"")+'" onchange="app.rpeTouched(this);app.logSet(\''+date+'\','+si+',\'rpe\',this.value)"></div></div>'
           +'<label>このメニューのメモ</label><input value="'+this.esc(a.sessionNote??"")+'" placeholder="例: 5本目は出力低下のため打ち切り" onchange="app.logSet(\''+date+'\','+si+',\'sessionNote\',this.value)">'
           +'</div>';
       });
@@ -1443,12 +1908,12 @@ const app={
       /* --- ライド記録 (NP) --- */
       const rides=day?this.rideList(day):[];
       const dayFtp=ftpOnDateFrom(this.data.athlete.ftpHistory,date,this.data.athlete.currentFtpW);
-      html+='<h2>ライドの記録 <span style="font-size:.72rem;color:var(--sub)">Garmin の NP を入れると TSS を計算します</span></h2>';
+      html+='<h2>ライドの記録 <span style="display:block;font-size:.78rem;font-weight:400;color:var(--sub)">Garminから取り込むと、NPと時間からTSSを計算します</span></h2>';
       rides.forEach((r,ri)=>{
         const tss=this.rideTSS(r), ifv=this.rideIF(r);
         html+='<div class="card"><div class="flexb"><b style="font-size:.9rem">'
           +(r.source==="icu"&&r.actName?this.esc(r.actName):'ライド '+(ri+1))
-          +(r.startTime?' <span style="font-weight:400;font-size:.75rem;color:var(--sub)">'+this.esc(r.startTime)+'</span>':'')+'</b>'
+          +(r.startTime?' <span style="font-weight:400;font-size:.78rem;color:var(--sub)">'+this.esc(r.startTime)+'</span>':'')+'</b>'
           +'<button class="btn-danger btn-sm" onclick="app.delRide(\''+date+'\','+ri+')">削除</button></div>'
           +'<div class="row mt8">'
           +'<div><label>NP (W)</label><input type="number" inputmode="numeric" value="'+(r.np??"")+'" onchange="app.rideSet(\''+date+'\','+ri+',\'np\',this.value)"></div>'
@@ -1456,16 +1921,18 @@ const app={
           +'</div>'
           +'<div class="grid2 mt8">'
           +'<div class="stat"><div class="num" style="font-size:1.4rem">'+(ifv!=null?ifv.toFixed(2):"--")+'</div><div class="lbl">IF</div></div>'
-          +'<div class="stat"><div class="num" style="font-size:1.4rem">'+(tss!=null?Math.round(tss):"--")+'</div><div class="lbl">TSS</div></div></div>'
+          +'<div class="stat"><div class="num" style="font-size:1.4rem">'+(tss!=null?Math.round(tss):"--")+'</div><div class="lbl">TSS'+(this.rideEstimated(r)?'（推定）':'')+'</div></div></div>'
           +this.rideDetailHtml(r)
-          +'<p style="font-size:.7rem;color:var(--sub);margin:6px 0 0">FTP '+(r.ftp||dayFtp)+'W 基準で計算。'
-          +(Number(r.ftp)>0&&Number(r.ftp)!==this.data.athlete.currentFtpW?'（現在のFTPは'+this.data.athlete.currentFtpW+'W）':'')+'</p>'
+          +(this.rideEstimated(r)
+            ?'<p style="font-size:.78rem;color:var(--sub);margin:6px 0 0">パワーの記録が無いため、intervals.icu が心拍から推定した負荷を使っています。</p>'
+            :'<p style="font-size:.78rem;color:var(--sub);margin:6px 0 0">FTP '+(r.ftp||dayFtp)+'W 基準で計算。'
+              +(Number(r.ftp)>0&&Number(r.ftp)!==this.data.athlete.currentFtpW?'（現在のFTPは'+this.data.athlete.currentFtpW+'W）':'')+'</p>')
           +'</div>';
       });
       html+='<div class="row" style="margin-bottom:6px">'
         +'<button class="btn-p" onclick="app.icuImport(14)">📥 Garminのライドを取り込む</button>'
         +'<button class="btn-s" onclick="app.addRide(\''+date+'\')">＋ 手入力で追加</button></div>'
-        +'<p style="font-size:.72rem;color:var(--sub);margin:0 0 8px">'
+        +'<p style="font-size:.78rem;color:var(--sub);margin:0 0 8px">'
         +(this.icuHasKey()?'intervals.icu 経由で直近14日のうち未取り込みのものが追加されます。'
           :'<span style="color:var(--orange)">先に設定画面で intervals.icu の API キーを登録してください。</span>')+'</p>'
         +(this.icuHasKey()?'<button class="btn-ghost btn-sm" style="width:100%;margin-bottom:14px" onclick="app.icuBackfillDialog()">🗓 過去のデータをまとめて取り込む（最大1年）</button>':'');
@@ -1474,7 +1941,7 @@ const app={
         html+='<div class="callout co-info" style="margin-bottom:14px">この日の合計 TSS <b>'+(dt!=null?Math.round(dt):"--")+'</b> ／ 合計 '+this.fmtMin(this.rideMinutes(day))+'</div>';
       }
       html+='<h2>1日の記録</h2><div class="card">'
-        +'<div class="row"><div><label>合計練習時間 (分)</label><input type="number" inputmode="numeric" placeholder="'+(this.daySessionMinutes(day)||"")+'" value="'+(dl.totalTrainingMin??"")+'" onchange="app.dailySet(\''+date+'\',\'totalTrainingMin\',this.value)"><div style="font-size:.7rem;color:var(--sub)">'+(this.daySessionMinutes(day)?'空欄ならメニュー実績の合計 '+this.daySessionMinutes(day)+'分 を使います。ウォームアップ・クールダウンや予定外の走行を含める場合はここに総時間を入力してください。':'空欄なら実績から自動計算')+'</div></div>'
+        +'<div class="row"><div><label>合計練習時間 (分)</label><input type="number" inputmode="numeric" placeholder="'+(this.daySessionMinutes(day)||"")+'" value="'+(dl.totalTrainingMin??"")+'" onchange="app.dailySet(\''+date+'\',\'totalTrainingMin\',this.value)"><div style="font-size:.78rem;color:var(--sub)">'+(this.daySessionMinutes(day)?'空欄ならメニュー実績の合計 '+this.daySessionMinutes(day)+'分 を使います。ウォームアップ・クールダウンや予定外の走行を含める場合はここに総時間を入力してください。':'空欄なら実績から自動計算')+'</div></div>'
         +'<div><label>走行距離 (km)</label><input type="number" inputmode="decimal" step="0.1" value="'+(dl.distanceKm??"")+'" onchange="app.dailySet(\''+date+'\',\'distanceKm\',this.value)"></div>'
         +'</div>'
         +'<div class="mt8"><label>体調 (1-5)</label><select onchange="app.dailySet(\''+date+'\',\'condition\',this.value)"><option value="">-</option>'
@@ -1500,11 +1967,9 @@ const app={
       this.stampDone(s,date);
       const p=s.planned||{}, m=this.menuById(s.menuId);
       // 予定値を実績の初期値として引き継ぐ(未入力の場合のみ)
-      if(s.actual.durationMin==null){
-        if(p.durationMin)s.actual.durationMin=p.durationMin;
-        else if(p.workMin&&p.sets)s.actual.durationMin=Math.round(p.workMin*p.sets+(p.restMin||0)*(p.sets-1));
-      }
-      if(s.actual.setsCompleted==null&&p.sets&&m&&m.st.type==="i")s.actual.setsCompleted=p.sets;
+      // 本数が「2-3」のような幅のときは少ない方で数える（plannedMinutes / setsNum が処理する）
+      if(s.actual.durationMin==null&&m){ const pm=this.plannedMinutes(m,p); if(pm>0)s.actual.durationMin=pm; }
+      if(s.actual.setsCompleted==null&&m&&m.st.type==="i"){ const n=this.setsNum(p.sets!=null?p.sets:m.st.sets); if(n)s.actual.setsCompleted=n; }
     });
     wk.lastModified=Date.now(); this.save(); this.renderLog();
   },
@@ -1528,6 +1993,12 @@ const app={
     wk.lastModified=Date.now(); this.save();
     // 表示（タグ・未入力の注意）を最新にする。RPE入力時は次の欄へのフォーカスを奪わないよう再描画しない
     if(autoDone||field==="done")this.renderLog();
+  },
+  // RPEを入れたら、強調と注意文をその場で消す（再描画すると次の欄へのフォーカスが外れるため）
+  rpeTouched(el){
+    el.classList.toggle("need",!el.value);
+    const card=el.closest(".card"), w=card?card.querySelector(".rpe-warn"):null;
+    if(w)w.style.display=el.value?"none":"";
   },
   // 短縮版で実施した（時間がない日用）
   logShort(date,si){
@@ -1614,7 +2085,7 @@ const app={
       +'<button class="btn-s" onclick="app.icuImport(90)">3か月</button></div>'
       +'<div class="row mt8"><button class="btn-s" onclick="app.icuImport(183)">6か月</button>'
       +'<button class="btn-p" onclick="app.icuImport(365)">1年</button></div>'
-      +'<p style="font-size:.75rem;color:var(--sub)" class="mt8">1年分は通信を数回に分けて行うため少し時間がかかります。最初に一度だけ実行すれば、以後は「取り込む」だけで足ります。</p>',
+      +'<p style="font-size:.78rem;color:var(--sub)" class="mt8">1年分は通信を数回に分けて行うため少し時間がかかります。最初に一度だけ実行すれば、以後は「取り込む」だけで足ります。</p>',
       ()=>{},"閉じる");
   },
   async icuImport(days){
@@ -1635,47 +2106,117 @@ const app={
       }
     }catch(e){ this.closeModal(); this.confirmModal(this.esc(e.message),()=>{},"OK"); return; }
     this._icuLastSpans=perSpan;   // どの期間に何件あったかを保持（診断用）
-    const seen=new Set(), all=[];
+    const seen=new Set(), all=[], others=[];
     raw.forEach(a=>{ const m=this.icuMap(a);
-      if(m.date&&m.minutes>0&&m.icuId&&!seen.has(m.icuId)){ seen.add(m.icuId); all.push(m); } });
-    all.sort((a,b)=>a.date.localeCompare(b.date));
+      if(!(m.date&&m.minutes>0&&m.icuId)||seen.has(m.icuId))return;
+      seen.add(m.icuId);
+      if(this.isCycling(m.type))all.push(m); else others.push(m);   // 散歩・ラン・筋トレなどは取り込まない
+    });
+    all.sort((a,b)=>(a.date+a.startTime).localeCompare(b.date+b.startTime));
     const have=this.icuExistingIds();
-    const fresh=all.filter(x=>!have.has(x.icuId));
+    const ignored=new Set(this.data.icuIgnored||[]);
+    const cand=all.filter(x=>!have.has(x.icuId));
+    const removed=cand.filter(x=>ignored.has(x.icuId));          // 以前に自分で削除したライド
+    const dd=this.dedupeRides(cand.filter(x=>!ignored.has(x.icuId)));
+    const fresh=dd.keep, dups=dd.dups;
     this.closeModal();
     const label=n>=365?"1年":(n>=183?"6か月":(n>=90?"3か月":(n>=30?"1か月":"直近"+n+"日")));
-    if(!all.length){
+    // 取り込まないものの内訳（黙って捨てない）
+    let skip="";
+    if(others.length){
+      const by={}; others.forEach(o=>{ const k=this.actLabel(o.type); by[k]=(by[k]||0)+1; });
+      skip+='<div>・自転車以外の <b>'+others.length+'件</b>（'+Object.keys(by).map(k=>this.esc(k)+by[k]).join("・")+'）は取り込みません。</div>';
+    }
+    if(dups.length)skip+='<div>・同じ時間帯に重なる <b>'+dups.length+'件</b> は、二重記録とみなして取り込みません（'
+      +dups.slice(0,3).map(x=>this.fmtMD(x.date)+" "+this.esc(x.name||x.type)).join("、")+(dups.length>3?" ほか":"")+'）。</div>';
+    if(removed.length)skip+='<div>・以前に削除した <b>'+removed.length+'件</b> は取り込みません。'
+      +'<button class="btn-ghost btn-sm" style="margin-left:6px" onclick="app.icuRestoreRemoved('+n+')">取り込み直す</button></div>';
+    const skipHtml=skip?'<div class="callout co-info" style="font-size:.8rem">'+skip+'</div>':"";
+    if(!all.length&&!others.length){
       this.openModal("取り込み結果",'<p style="font-size:.86rem">'+label+'の範囲にアクティビティが見つかりませんでした。</p>'
         +(this._icuLastSpans&&this._icuLastSpans.length>1?this.icuRangeNote(n,[]):""),()=>{},"閉じる");
       return;
     }
     if(!fresh.length){
       this.openModal("取り込み結果",
-        '<p style="font-size:.86rem">新しいアクティビティはありませんでした。</p>'
-        +'<p style="font-size:.82rem;color:var(--sub)">'+label+'の範囲で見つかった'+all.length+'件（'+this.fmtYMD(all[0].date)+'〜'+this.fmtYMD(all[all.length-1].date)+'）は、すべて取り込み済みです。</p>'
-        +this.icuRangeNote(n,all),()=>{},"閉じる");
+        '<p style="font-size:.86rem">新しいライドはありませんでした。</p>'
+        +(all.length?'<p style="font-size:.82rem;color:var(--sub)">'+label+'の範囲で見つかったライド'+all.length+'件（'+this.fmtYMD(all[0].date)+'〜'+this.fmtYMD(all[all.length-1].date)+'）のうち、'+(all.length-cand.length)+'件は取り込み済みです。</p>':'')
+        +skipHtml+this.icuRangeNote(n,all),()=>{},"閉じる");
       return;
     }
-    // TSSは常に RIDE LOG 側のFTP（その日時点）で計算する。intervals.icu側のFTPは比較用に保存するだけ
-    const ftpOf=x=>ftpOnDateFrom(this.data.athlete.ftpHistory,x.date,this.data.athlete.currentFtpW);
-    const tssOf=x=>{ const f=ftpOf(x); return (x.np&&f)?(x.minutes*60*x.np*(x.np/f))/(f*3600)*100:null; };
+    const ftpOf=x=>this.ftpForRide(x.date,x.icuFtp);
+    const tssOf=x=>{ const f=ftpOf(x);
+      if(x.np&&f)return (x.minutes*60*x.np*(x.np/f))/(f*3600)*100;
+      return Number(x.icuTss)>0?Number(x.icuTss):null; };   // パワーなしは intervals.icu の推定負荷
     let totMin=0,totTss=0,tssN=0;
     fresh.forEach(x=>{ totMin+=x.minutes||0; const t=tssOf(x); if(t!=null){totTss+=t;tssN++;} });
     let h='<div class="callout co-good" style="font-size:.84rem;margin-top:0"><b>'+fresh.length+'件</b>を取り込みます'
-      +(all.length>fresh.length?'<br><span style="font-size:.9em">（'+(all.length-fresh.length)+'件は取り込み済みのため除外）</span>':'')
+      +(all.length>cand.length?'<br><span style="font-size:.9em">（'+(all.length-cand.length)+'件は取り込み済みのため除外）</span>':'')
       +'<br><span style="font-size:.9em">'+this.fmtMD(fresh[0].date)+' 〜 '+this.fmtMD(fresh[fresh.length-1].date)
       +' ／ 合計 '+(totMin/60).toFixed(1)+'時間'+(tssN?' ／ 合計TSS '+Math.round(totTss):'')+'</span></div>';
+    h+=skipHtml;
     h+=this.icuRangeNote(n,all);
     const LIM=12, show=fresh.slice(-LIM).reverse();
     if(fresh.length>LIM)h+='<p style="font-size:.78rem;color:var(--sub)">新しい順に'+LIM+'件だけ表示しています。</p>';
     show.forEach(x=>{ const t=tssOf(x);
       h+='<div class="card" style="padding:11px 13px"><b style="font-size:.86rem">'+this.fmtMD(x.date)+' '+this.esc(x.name||x.type)+'</b>'
-        +'<div style="font-size:.79rem;margin-top:3px">'+x.minutes+'分'+(x.distanceKm?' ／ '+x.distanceKm+'km':'')
-        +(x.np?' ／ NP '+x.np+'W':' ／ NPなし')+(t!=null?' ／ <b style="color:var(--orange)">TSS '+Math.round(t)+'</b>':'')+'</div>'
-        +'<div style="font-size:.73rem;color:var(--sub)">平均'+(x.avgPower??'-')+'W・最大'+(x.maxPower??'-')+'W'
+        +'<div style="font-size:.8rem;margin-top:3px">'+x.minutes+'分'+(x.distanceKm?' ／ '+x.distanceKm+'km':'')
+        +(x.np?' ／ NP '+x.np+'W':' ／ パワーなし')+(t!=null?' ／ <b style="color:var(--orange)">TSS '+Math.round(t)+(x.np?'':'（心拍から推定）')+'</b>':'')+'</div>'
+        +'<div style="font-size:.78rem;color:var(--sub)">平均'+(x.avgPower??'-')+'W・最大'+(x.maxPower??'-')+'W'
         +' ／ 心拍 '+(x.avgHr??'-')+'・'+(x.maxHr??'-')+(x.ef?' ／ EF '+x.ef.toFixed(2):'')
-        +(x.zones?' ／ ゾーン内訳あり':'')+'</div></div>'; });
+        +(x.zones?' ／ ゾーン内訳あり':'')
+        +(x._replaces?'<br><span style="color:var(--sky)">同じ時間帯のパワーなしの記録と入れ替えます</span>':'')+'</div></div>'; });
     if(fresh.length>LIM)h+='<p style="font-size:.78rem;color:var(--sub)">…ほか '+(fresh.length-LIM)+' 件</p>';
     this.openModal("Garminのライドを取り込む",h,()=>{ this.icuCommit(fresh); },"取り込む");
+  },
+  /* TSSの計算に使うFTP。
+     RIDE LOG にFTPの記録がある日以降は RIDE LOG 側のFTPを正とする。
+     それより前の日付（過去分のまとめ取り込みなど）は RIDE LOG が当時のFTPを知らないので、
+     intervals.icu がその時点で使っていたFTPを使う。 */
+  ftpForRide(date,icuFtp){
+    const a=this.data.athlete;
+    const ds=(a.ftpHistory||[]).filter(h=>h&&h.date&&Number(h.ftpW)>0).map(h=>String(h.date)).sort();
+    if(Number(icuFtp)>0&&(!ds.length||String(date)<ds[0]))return Math.round(Number(icuFtp));
+    return ftpOnDateFrom(a.ftpHistory,date,a.currentFtpW);
+  },
+  /* 同じ時間帯に重なるライドを1本にまとめる。
+     Edgeと時計の両方で記録した場合や、GarminとZwiftの両方から同じライドが届いた場合の二重計上を防ぐ。
+     重なりが短い方の半分以上なら同じライドとみなし、パワーのある方（同じなら長い方）を残す。 */
+  rideSpan(date,startTime,mins){
+    const m=String(startTime||"").match(/^(\d{1,2}):(\d{2})/); if(!m||!(Number(mins)>0))return null;
+    const st=Number(m[1])*60+Number(m[2]); return {date:date,st:st,en:st+Number(mins)};
+  },
+  spansOverlap(a,b){
+    if(!a||!b||a.date!==b.date)return false;
+    const ov=Math.min(a.en,b.en)-Math.max(a.st,b.st);
+    return ov>0&&ov>=0.5*Math.min(a.en-a.st,b.en-b.st);
+  },
+  dedupeRides(list){
+    const keep=[], dups=[];
+    const better=(x,y)=>(!!x.np!==!!y.np)?!!x.np:(Number(x.minutes)||0)>(Number(y.minutes)||0);
+    list.forEach(x=>{
+      const sx=this.rideSpan(x.date,x.startTime,x.elapsedMin||x.minutes);
+      // 1) すでに入っているライドと重なるか
+      const y=this._dayOf(x.date);
+      const ex=y&&y.day?this.rideList(y.day).find(r=>this.spansOverlap(sx,this.rideSpan(x.date,r.startTime,r.elapsedMin||r.minutes))):null;
+      if(ex){
+        // 既存がパワーなし・新しい方がパワーありなら入れ替える。それ以外は既存を残す
+        if(!(Number(ex.np)>0)&&x.np&&ex.source==="icu"&&ex.icuId){ x._replaces=ex.icuId; }
+        else { dups.push(x); return; }
+      }
+      // 2) 今回の候補どうしで重なるか
+      const k=keep.findIndex(z=>this.spansOverlap(sx,this.rideSpan(z.date,z.startTime,z.elapsedMin||z.minutes)));
+      if(k>=0){
+        if(better(x,keep[k])){ if(keep[k]._replaces&&!x._replaces)x._replaces=keep[k]._replaces; dups.push(keep[k]); keep[k]=x; }
+        else dups.push(x);
+        return;
+      }
+      keep.push(x);
+    });
+    return {keep:keep,dups:dups};
+  },
+  icuRestoreRemoved(days){
+    this.data.icuIgnored=[]; this.save(); this.closeModal(); this.icuImport(days);
   },
   /* 要求した期間より実データが短い場合、どこで途切れたかと原因の候補を示す */
   icuRangeNote(days,all){
@@ -1692,8 +2233,8 @@ const app={
     }
     const sp=this._icuLastSpans;
     if(sp&&sp.length>1){
-      h+='<details style="margin:8px 0"><summary style="font-size:.76rem;color:var(--sky);cursor:pointer">期間ごとの取得件数を見る</summary>'
-        +'<pre style="font-size:10.5px;background:#0a1520;border:1px solid var(--line);border-radius:8px;padding:9px;overflow:auto;max-height:170px">'
+      h+='<details style="margin:8px 0"><summary style="font-size:.78rem;color:var(--sky);cursor:pointer">期間ごとの取得件数を見る</summary>'
+        +'<pre style="font-size:12px;background:#0a1520;border:1px solid var(--line);border-radius:8px;padding:9px;overflow:auto;max-height:170px">'
         +this.esc(sp.map(x=>this.fmtYMD(x.from)+" 〜 "+this.fmtYMD(x.to)+"  "+x.n+"件").join("\n"))+'</pre></details>';
     }
     return h;
@@ -1706,8 +2247,11 @@ const app={
       if(!y.day.dailyLog)y.day.dailyLog={};
       const dl=y.day.dailyLog;
       if(!Array.isArray(dl.rides))dl.rides=[];
-      const a=this.data.athlete;
-      const ftp=ftpOnDateFrom(a.ftpHistory,x.date,a.currentFtpW);   // RIDE LOG側のFTPを正とする
+      const ftp=this.ftpForRide(x.date,x.icuFtp);
+      if(x._replaces){   // 同じ時間帯のパワーなしの記録を外してから入れる
+        const k=dl.rides.findIndex(r=>r.icuId===x._replaces);
+        if(k>=0)this.removeRideAt(y.day,k,true);
+      }
       const r={np:x.np,minutes:x.minutes,ftp:ftp,source:"icu",icuId:x.icuId,
         actName:x.name,actType:x.type,startTime:x.startTime};
       // 詳細指標（無い項目は保存しない＝容量を無駄にしない）
@@ -1741,7 +2285,7 @@ const app={
     this.openModal("intervals.icu 連携",
       '<p style="font-size:.82rem;color:var(--sub)">intervals.icu の <b>Settings → Developer</b> にある API Key を貼り付けてください。</p>'
       +'<label>API キー</label><input id="icuK" type="password" autocomplete="off" value="'+this.esc(cur)+'" placeholder="'+(cur?'（登録済み）':'未登録')+'">'
-      +'<div class="callout co-info" style="font-size:.76rem">このキーは<b>この端末の中だけ</b>に保存され、書き出すJSONには含まれません。</div>'
+      +'<div class="callout co-info" style="font-size:.78rem">このキーは<b>この端末の中だけ</b>に保存され、書き出すJSONには含まれません。</div>'
       +'<div class="row mt8"><button class="btn-s btn-sm" onclick="app.icuTest()">接続を確認</button>'
       +'<button class="btn-ghost btn-sm" onclick="app.icuDiag()">受信データを確認</button>'
       +(cur?'<button class="btn-danger btn-sm" onclick="app.icuClearKey()">キーを削除</button>':'')+'</div>'
@@ -1775,10 +2319,10 @@ const app={
         +'<div class="callout '+(miss.length?'co-warn':'co-good')+'" style="font-size:.8rem">'
         +(miss.length?'取得できなかった項目: <b>'+miss.join(', ')+'</b><br>下の一覧から正しい項目名を探して教えてください。':'主要な項目はすべて取得できています。')+'</div>'
         +'<p style="font-size:.8rem;color:var(--sub)">取得できた値（'+got.length+'項目）</p>'
-        +'<pre style="font-size:10px;background:#0a1520;border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;max-height:180px">'
+        +'<pre style="font-size:12px;background:#0a1520;border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;max-height:180px">'
         +this.esc(got.map(x=>x+" = "+JSON.stringify(m[x])).join("\n"))+'</pre>'
         +'<p style="font-size:.8rem;color:var(--sub)">intervals.icu が返した全項目名（'+keys.length+'個）</p>'
-        +'<pre style="font-size:10px;background:#0a1520;border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;max-height:200px">'
+        +'<pre style="font-size:12px;background:#0a1520;border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;max-height:200px">'
         +this.esc(keys.filter(x=>a[x]!=null&&a[x]!=="").map(x=>x+" = "+JSON.stringify(a[x]).slice(0,60)).join("\n"))+'</pre>';
       document.getElementById("mBody").innerHTML=h;
     }catch(e){ document.getElementById("mBody").innerHTML='<div class="callout co-warn" style="font-size:.85rem">'+this.esc(e.message)+'</div>'; }
@@ -1794,20 +2338,20 @@ const app={
     z.forEach((s,i)=>{ if(s>0)bar+='<div style="width:'+(s/p.total*100)+'%;background:'+zs[i].color+'" title="'+zs[i].id+'"></div>'; });
     bar+='</div>';
     const mm=s=>Math.round(s/60)+"分";
-    return '<div style="margin-top:8px">'+(label?'<div style="font-size:.74rem;color:var(--sub)">'+label+'</div>':'')
+    return '<div style="margin-top:8px">'+(label?'<div style="font-size:.78rem;color:var(--sub)">'+label+'</div>':'')
       +bar
-      +'<div style="font-size:.71rem;color:var(--sub);display:flex;gap:10px;flex-wrap:wrap">'
+      +'<div style="font-size:.78rem;color:var(--sub);display:flex;gap:10px;flex-wrap:wrap">'
       +'<span style="color:var(--z2)">低(Z1-2) '+mm(p.low)+' '+Math.round(p.lowPct)+'%</span>'
       +'<span style="color:var(--z3)">中(Z3-4) '+mm(p.mid)+' '+Math.round(p.midPct)+'%</span>'
       +'<span style="color:var(--z5)">高(Z5-7) '+mm(p.high)+' '+Math.round(p.highPct)+'%</span></div></div>';
   },
   /* 体調の付け方を入力欄のすぐ下に置く（基準がブレると変化が読めなくなるため） */
   condScaleHtml(){
-    return '<div style="font-size:.7rem;color:var(--sub);margin-top:3px">体調は<b>起床直後</b>につけ、<b>3＝いつもの自分</b>を基準にします。</div>'
+    return '<div style="font-size:.78rem;color:var(--sub);margin-top:3px">体調は<b>起床直後</b>につけ、<b>3＝いつもの自分</b>を基準にします。</div>'
       +'<details class="rd-wrap cond-scale"><summary>体調1〜5の基準を見る</summary><div class="cs-grid">'
       +COND_SCALE.map(c=>'<div class="cs-row"><span class="cs-n">'+c.v+'</span>'
         +'<span class="cs-b"><b>'+c.label+'</b>　'+c.desc+'<br><span class="cs-a">→ '+c.act+'</span></span></div>').join("")
-      +'</div><p style="font-size:.68rem;color:var(--sub);margin:7px 0 0">他人と比べる必要はありません。迷ったら直感で決めて、あとから直さないほうが記録として役に立ちます。</p></details>';
+      +'</div><p style="font-size:.78rem;color:var(--sub);margin:7px 0 0">他人と比べる必要はありません。迷ったら直感で決めて、あとから直さないほうが記録として役に立ちます。</p></details>';
   },
   rideDetailHtml(r){
     if(r.source!=="icu")return "";
@@ -1829,7 +2373,7 @@ const app={
     let h='<details class="rd-wrap"><summary>詳細データ</summary><div class="rd-grid">'+row.join("")+'</div>';
     if(r.zones)h+=this.zoneBarHtml(r.zones,"パワーゾーン内訳");
     if(r.icuTss!=null&&this.rideTSS(r)!=null&&Math.abs(r.icuTss-this.rideTSS(r))>5)
-      h+='<p style="font-size:.7rem;color:var(--orange);margin:6px 0 0">※ intervals.icu の TSS ('+Math.round(r.icuTss)+') と差があります。'
+      h+='<p style="font-size:.78rem;color:var(--orange);margin:6px 0 0">※ intervals.icu の TSS ('+Math.round(r.icuTss)+') と差があります。'
         +(Number(r.icuFtp)>0&&Number(r.icuFtp)!==Number(r.ftp)
           ?'intervals.icu 側のFTPは '+Math.round(r.icuFtp)+'W、RIDE LOG 側は '+r.ftp+'W です。intervals.icu と Edge のFTPを合わせてください。'
           :'FTPの設定が両者で違う可能性があります。')+'</p>';
@@ -1895,7 +2439,7 @@ const app={
         this.rideList(day).forEach(()=>dots.push("var(--orange)"));
         (day.sessions||[]).forEach(s=>{ const m=this.menuById(s.menuId); const z=m?this.zoneById(m.zone):null;
           dots.push(z?z.color:"var(--sub)"); });
-        if((day.sessions||[]).length&&day.sessions.every(s=>s.actual&&s.actual.done))ok='<span class="cal-ok">✓</span>';
+        ok=this.dayCompMark(day);
         if(!dots.length){
           const dl=(day&&day.dailyLog)?day.dailyLog:{};
           if(dl.condition||dl.sleepHours||dl.dailyNote||dl.weightKg||dl.stretch||dl.strength)dots.push("var(--sub)");
@@ -1924,10 +2468,79 @@ const app={
   },
   delRide(date,ri){
     const x=this._dayOf(date); if(!x||!x.day)return;
-    this.confirmModal("このライド記録を削除しますか？",()=>{
-      x.day.dailyLog.rides.splice(ri,1);
+    const r=this.rideList(x.day)[ri]; if(!r)return;
+    this.confirmModal("このライド記録を削除しますか？"
+      +(r.icuId?'<br><span style="font-size:.85em;color:var(--sub)">次回の取り込みでも戻りません（戻したいときは、取り込み画面の「取り込み直す」から）。</span>':""),()=>{
+      this.removeRideAt(x.day,ri,true);
       x.wk.lastModified=Date.now(); this.save(); this.renderLog();
     },"削除する");
+  },
+  /* ライドを1本外す。その日の走行距離から差し引き、intervals.icu 由来なら
+     「削除済み」として覚えておく（次の取り込みで復活させない）。 */
+  removeRideAt(day,ri,remember){
+    const dl=day&&day.dailyLog; if(!dl||!Array.isArray(dl.rides))return null;
+    const r=dl.rides[ri]; if(!r)return null;
+    dl.rides.splice(ri,1);
+    if(Number(r.distanceKmOwn)>0&&Number(dl.distanceKm)>0){
+      const v=Math.round((Number(dl.distanceKm)-Number(r.distanceKmOwn))*10)/10;
+      dl.distanceKm=v>0?v:null;
+    }
+    if(remember&&r.icuId){
+      if(!Array.isArray(this.data.icuIgnored))this.data.icuIgnored=[];
+      if(this.data.icuIgnored.indexOf(r.icuId)<0)this.data.icuIgnored.push(r.icuId);
+    }
+    return r;
+  },
+  /* ===================================================================
+     自転車以外の記録の整理（旧版で取り込まれた散歩・ランなど）
+     それらだけを根拠に自動で実施済みになったメニューは、未実施に戻す。
+     ただしRPEを入れてあるメニューは、本人が実施を確認したものとして残す。
+     =================================================================== */
+  nonRideList(){
+    const out=[];
+    this.data.weeks.forEach(w=>(w.days||[]).forEach(d=>this.rideList(d).forEach((r,ri)=>{
+      if(r.source==="icu"&&!this.isCycling(r.actType))out.push({date:d.date,ri:ri,r:r});
+    })));
+    return out.sort((a,b)=>a.date.localeCompare(b.date));
+  },
+  nonRideDialog(){
+    const list=this.nonRideList(); if(!list.length)return;
+    const by={}; list.forEach(x=>{ const k=this.actLabel(x.r.actType); by[k]=(by[k]||0)+1; });
+    this.openModal("自転車以外の記録を整理する",
+      '<p style="font-size:.86rem">以前の版で、自転車以外の記録が <b>'+list.length+'件</b> 取り込まれています（'
+      +Object.keys(by).map(k=>this.esc(k)+by[k]+'件').join("・")+'）。</p>'
+      +'<div class="card" style="font-size:.8rem;max-height:150px;overflow:auto">'
+      +list.slice(-30).reverse().map(x=>this.fmtYMD(x.date)+' '+this.esc(x.r.actName||this.actLabel(x.r.actType))+'（'+x.r.minutes+'分）').join("<br>")
+      +(list.length>30?'<br>…ほか'+(list.length-30)+'件':'')+'</div>'
+      +'<p style="font-size:.82rem">整理すると、次のようになります。</p>'
+      +'<ul style="font-size:.82rem;margin-left:20px"><li>これらの記録を外します（練習時間・走行距離からも除きます）</li>'
+      +'<li>これらだけを根拠に<b>自動で実施済みになったメニュー</b>を未実施に戻します（RPEを入れたものは残します）</li></ul>'
+      +'<p style="font-size:.78rem;color:var(--sub)">心配なときは、先に設定画面で書き出し（バックアップ）をしてください。</p>',
+      ()=>{ const res=this.nonRideCleanup(); this.renderAll();
+        this.notice("自転車以外の記録 "+res.removed+"件を外しました。"+(res.reverted?"<br>自動で実施済みになっていたメニュー "+res.reverted+"件を未実施に戻しました。":"")); },
+      "整理する");
+  },
+  nonRideCleanup(){
+    let removed=0,reverted=0;
+    this.data.weeks.forEach(w=>(w.days||[]).forEach(d=>{
+      const rides=this.rideList(d); let hit=false;
+      for(let i=rides.length-1;i>=0;i--){
+        if(rides[i].source==="icu"&&!this.isCycling(rides[i].actType)){ this.removeRideAt(d,i,true); removed++; hit=true; }
+      }
+      if(!hit)return;
+      w.lastModified=Date.now();
+      // 自転車のライドが残っていない日だけ、自動で実施済みにしたメニューを戻す
+      if(this.rideList(d).some(r=>r.source==="icu"))return;
+      (d.sessions||[]).forEach(s=>{
+        const a=s.actual;
+        if(a&&a.done&&a.auto&&!a.rpe){
+          s.actual={done:false}; if(a.sessionNote)s.actual.sessionNote=a.sessionNote;
+          reverted++;
+        }
+      });
+    }));
+    this.save();
+    return {removed:removed,reverted:reverted};
   },
   rideSet(date,ri,field,val){
     const x=this._dayOf(date); if(!x||!x.day)return;
@@ -1980,41 +2593,34 @@ const app={
     const sel=document.getElementById("revWeekSel");
     const weeks=[...this.data.weeks].sort((a,b)=>b.weekStartDate.localeCompare(a.weekStartDate));
     if(!weeks.length){ sel.innerHTML='<option>（週がありません）</option>'; document.getElementById("revBody").innerHTML='<div class="card">まだデータがありません。</div>'; return; }
-    if(!sel.dataset.init||!weeks.find(w=>w.weekStartDate===sel.value)){
-      sel.innerHTML=weeks.map(w=>'<option value="'+w.weekStartDate+'">'+this.esc(w.weekLabel||"")+' ('+this.fmtYMD(w.weekStartDate)+'〜)</option>').join("");
-      sel.dataset.init="1";
-    }
-    const wk=this.data.weeks.find(w=>w.weekStartDate===sel.value)||weeks[0];
-    let total=0,done=0,min=0,rpes=[],conds=[],sleeps=[],dist=0,weights=[];
-    const gaps=[];
-    wk.days.forEach(d=>{
-      d.sessions.forEach(s=>{ total++; if(s.actual&&s.actual.done){done++; if(s.actual.rpe)rpes.push(Number(s.actual.rpe));} });
-      min+=this.dayMinutes(d);
-      const g=this.dayMinutesGap(d); if(g)gaps.push({date:d.date,day:d.day,g:g});
-      const dl=d.dailyLog||{};
-      if(dl.condition)conds.push(Number(dl.condition));
-      if(dl.sleepHours)sleeps.push(Number(dl.sleepHours));
-      if(dl.distanceKm)dist+=Number(dl.distanceKm);
-      if(dl.weightKg)weights.push(Number(dl.weightKg));
-    });
-    let stretchN=0,strengthN=0;
-    wk.days.forEach(d=>{ const dl=d.dailyLog||{}; if(dl.stretch)stretchN++; if(dl.strength)strengthN++; });
-    const pct=total?Math.round(done/total*100):0;
-    const avg=a=>a.length?(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1):"-";
-    let html='<div class="grid3">'
-      +'<div class="stat"><div class="num">'+pct+'<small>%</small></div><div class="lbl">達成率 ('+done+'/'+total+')</div></div>'
-      +'<div class="stat"><div class="num">'+(min>=60?(min/60).toFixed(1):min)+'<small>'+(min>=60?"h":"分")+'</small></div><div class="lbl">実施時間 / 目標'+(wk.targetHours||"-")+'h</div></div>'
-      +'<div class="stat"><div class="num">'+(dist?dist.toFixed(0):"-")+'<small>km</small></div><div class="lbl">走行距離</div></div></div>'
-      +'<div class="grid3 mt8" style="grid-template-columns:repeat(4,1fr)">'
-      +'<div class="stat"><div class="num">'+avg(rpes)+'</div><div class="lbl">平均RPE</div></div>'
-      +'<div class="stat"><div class="num">'+avg(conds)+'<small>/5</small></div><div class="lbl">平均体調</div></div>'
-      +'<div class="stat"><div class="num">'+avg(sleeps)+'<small>h</small></div><div class="lbl">平均睡眠</div></div>'
-      +'<div class="stat"><div class="num">'+avg(weights)+'<small>kg</small></div><div class="lbl">平均体重</div></div></div>'
-      +'<div class="grid2 mt8">'
-      +'<div class="stat"><div class="num">'+stretchN+'<small>回</small></div><div class="lbl">ストレッチ</div></div>'
-      +'<div class="stat"><div class="num">'+strengthN+'<small>回</small></div><div class="lbl">筋トレ・体幹</div></div></div>';
+    // 選択肢は毎回作り直す（途中で週が増えても反映する）。
+    // 最初に開くのは今週。無ければ直近の過去の週（予定だけの来週を最初に開かない）
+    const thisMon=this.weekOf(this.todayStr());
+    const def=(weeks.find(w=>w.weekStartDate===thisMon)||weeks.find(w=>w.weekStartDate<thisMon)||weeks[weeks.length-1]).weekStartDate;
+    const want=(this._revWeek&&weeks.some(w=>w.weekStartDate===this._revWeek))?this._revWeek:def;
+    sel.innerHTML=weeks.map(w=>'<option value="'+w.weekStartDate+'"'+(w.weekStartDate===want?" selected":"")+'>'
+      +this.esc(w.weekLabel||"")+' ('+this.fmtYMD(w.weekStartDate)+'〜)'+(w.weekStartDate===thisMon?" ← 今週":"")+'</option>').join("");
+    const wk=this.data.weeks.find(w=>w.weekStartDate===want);
+    const A=this.weekAgg(wk), gaps=A.gaps;
+    const f1=v=>(Math.round(v*10)/10).toFixed(1);
+    const tile=(num,unit,lbl)=>'<div class="stat"><div class="num">'+num+(unit?'<small>'+unit+'</small>':'')+'</div><div class="lbl">'+lbl+'</div></div>';
+    // 入力のない項目は出さない（空欄の枠を並べない）
+    const main=[], sub=[];
+    if(A.total)main.push(tile(A.pct!=null?A.pct:"-","%","達成率"+(A.inProgress?"・今日まで":"")+" ("+A.dueDone+"/"+A.due+")"));
+    main.push(tile(A.min>=60?(A.min/60).toFixed(1):A.min,A.min>=60?"h":"分","実施時間"+(wk.targetHours?" / 目標"+wk.targetHours+"h":"")));
+    if(A.dist)main.push(tile(A.dist.toFixed(0),"km","走行距離"));
+    if(A.rpe!=null)sub.push(tile(f1(A.rpe),"","平均RPE"));
+    if(A.cond!=null)sub.push(tile(f1(A.cond),"/5","平均体調"));
+    if(A.sleep!=null)sub.push(tile(f1(A.sleep),"h","平均睡眠"));
+    if(A.weight!=null)sub.push(tile(f1(A.weight),"kg","平均体重"));
+    if(A.stretchN)sub.push(tile(A.stretchN,"回","ストレッチ"));
+    if(A.strengthN)sub.push(tile(A.strengthN,"回","筋トレ・体幹"));
+    let html='<div class="tiles'+(main.length===2?' t2':'')+'">'+main.join("")+'</div>'+(sub.length?'<div class="tiles mt8">'+sub.join("")+'</div>':'');
+    if(A.total)html+='<div class="comp-line">達成の内訳: <b style="color:var(--green)">✓ 予定どおり '+A.comp.ok+'</b> ／ <b style="color:var(--z3)">△ 一部・多め '+(A.comp.part+A.comp.off)+'</b> ／ <b style="color:var(--red)">× 未実施 '+A.comp.miss+'</b>'
+      +(A.shortN?' ／ 短縮版 '+A.shortN:'')+(A.total-A.due>0?' ／ これから '+(A.total-A.due):'')+'</div>';
+    if(!sub.length)html+='<p class="hint">RPE・体調・睡眠を記録すると、ここに週の平均が出ます。</p>';
     html+=this.weekLoadBlock(wk);
-    html+='<h2>気づき '+this.weekRange(wk)+' <span style="font-size:.72rem;color:var(--sub)">記録から自動判定</span></h2>'
+    html+='<h2>気づき '+this.weekRange(wk)+' <span style="font-size:.78rem;color:var(--sub)">記録から自動判定</span></h2>'
       +this.insightHtml(this.weekInsights(wk.weekStartDate),false);
     // 見出しに対象期間を併記する（スクロールして週の情報を見失わないように）
     const wFrom=wk.days[0].date, wTo=wk.days[wk.days.length-1].date;
@@ -2033,19 +2639,21 @@ const app={
         const m=this.menuById(s.menuId); if(!m)return; const a=s.actual||{};
         const sf=this.sessionFtp(s,d.date);
         if(a.done&&sf!==this.data.athlete.currentFtpW)ftpVaried=true;
-        html+='<tr><td>'+(i===0?d.day:"")+'</td><td>'+this.esc(m.name)+'</td><td style="font-size:.75rem">'+this.specText(m,s.planned)+'</td>'
-          +'<td style="font-size:.75rem;color:var(--orange)">'+this.watts(m.pMin,m.pMax,sf)+'</td>'
-          +'<td>'+(a.done?'<span style="color:var(--green)">✓ '+(a.durationMin?a.durationMin+"分":"")+(a.setsCompleted?" "+a.setsCompleted+"本":"")+'</span>':'<span style="color:var(--red)">未実施</span>')+'</td>'
+        html+='<tr><td>'+(i===0?d.day:"")+'</td><td>'+this.esc(m.name)+'</td><td style="font-size:.78rem">'+this.specText(m,s.planned)+'</td>'
+          +'<td style="font-size:.78rem;color:var(--orange)">'+this.watts(m.pMin,m.pMax,sf)+'</td>'
+          +'<td>'+(()=>{ const c=this.compliance(s,d.date);
+              if(a.done)return '<span style="color:'+c.color+'">'+(c.level==="ok"?"✓":"△")+' '+(a.durationMin?a.durationMin+"分":"")+(a.setsCompleted?" "+a.setsCompleted+"本":"")+(a.short?"（短縮版）":"")+'</span>';
+              return c?'<span style="color:var(--red)">× 未実施</span>':'<span style="color:var(--sub)">これから</span>'; })()+'</td>'
           +'<td>'+(a.avgPowerW||"-")+'</td><td>'+(a.rpe||"-")+'</td></tr>';
       });
     });
     html+='</table>';
     // 実施済みセッションのFTP基準が現在と違う場合だけ、根拠を明示する
     const wkFtps=[...new Set(wk.days.flatMap(d=>d.sessions.filter(s=>s.actual&&s.actual.done).map(s=>this.sessionFtp(s,d.date))))];
-    if(ftpVaried)html+='<p style="font-size:.72rem;color:var(--sub)">※「目標W」は<b>実施した時点のFTP</b>（'+wkFtps.join("W / ")+'W）で計算しています。現在のFTPは'+this.data.athlete.currentFtpW+'Wです。</p>';
+    if(ftpVaried)html+='<p style="font-size:.78rem;color:var(--sub)">※「目標W」は<b>実施した時点のFTP</b>（'+wkFtps.join("W / ")+'W）で計算しています。現在のFTPは'+this.data.athlete.currentFtpW+'Wです。</p>';
     // 日次記録の合計練習時間とセッション実績が食い違う日を明示する
     if(gaps.length){
-      html+='<p style="font-size:.72rem;color:var(--sub)">※実施時間は<b>「1日の記録」の合計練習時間</b>を優先しています。'
+      html+='<p style="font-size:.78rem;color:var(--sub)">※実施時間は<b>「1日の記録」の合計練習時間</b>を優先しています。'
         +gaps.map(x=>this.fmtMD(x.date)+'('+x.day+') 記録'+x.g.explicit+'分 / メニュー計'+x.g.sessions+'分'
           +(x.g.diff>0?'（差 +'+x.g.diff+'分 = ウォームアップ・クールダウンや予定外の走行）':'（差 '+x.g.diff+'分 — 入力をご確認ください）')).join(' ／ ')+'</p>';
     }
@@ -2091,26 +2699,31 @@ const app={
     const r1=x=>Math.round(x*10)/10;
 
     /* --- 負荷 --- */
-    if(A.tss!=null&&P[0]&&P[0].tss>0){
-      const pct=Math.round((A.tss/P[0].tss-1)*100);
-      if(pct>15)add("warn","負荷の増やしすぎ",
-        "負荷の増加は週 +5〜10% 程度が目安とされます。翌週は据え置くか、回復週の挿入を検討してください。",
-        "週TSS "+Math.round(P[0].tss)+" → "+Math.round(A.tss)+"（+"+pct+"%）");
-    }
-    if(A.tss!=null&&P[0]&&P[1]&&P[2]&&P[0].tss!=null&&P[1].tss!=null&&P[2].tss!=null
+    const fs=this.formStatus(A.end);
+    const building=!!(fs&&fs.key==="base");   // 体力の数値がまだ小さい（立ち上げ中）
+    const dLeft=this.raceDaysLeft(all[i].days[6].date);
+    // 増やしすぎは「CTLの増え方」で見る（週に+5〜8が適正、8を超えると増やしすぎとされる）。
+    // 週TSSの前週比だと、30分×1回→2回のような小さな負荷でも+100%になり、誤って警告してしまう。
+    if(A.ramp!=null&&A.ramp>this.RAMP_MAX)add("warn","負荷の増やしすぎ",
+      "体力（CTL）の増え方は、週に+5〜8までが目安とされます。次の週は据え置くか、軽めの週を挟むことを検討してください。",
+      "CTL "+r1(A.end.ctl-A.ramp)+" → "+r1(A.end.ctl)+"（7日で +"+r1(A.ramp)+"）");
+    if(!building&&A.tss!=null&&P[0]&&P[1]&&P[2]&&P[0].tss!=null&&P[1].tss!=null&&P[2].tss!=null
        &&A.tss>P[0].tss&&P[0].tss>P[1].tss&&P[1].tss>P[2].tss){
       add("caution","4週連続で負荷が増加",
         "3週積んで4週目に回復週を置くのが一般的な組み方です。次週は意図的に落とすことを検討してください。",
         "週TSS "+[P[2],P[1],P[0],A].map(x=>Math.round(x.tss)).join(" → "));
     }
-    if(A.end&&A.end.tsb<-25)add("warn","疲労が深い",
-      "TSBが大きくマイナスです。高強度メニューは効果が出にくく、故障のリスクも上がります。回復日を増やすか、強度を落とすことを検討してください。",
-      "週末TSB "+Math.round(A.end.tsb)+"（CTL "+Math.round(A.end.ctl)+" / ATL "+Math.round(A.end.atl)+"）");
-    const dLeft=this.raceDaysLeft(all[i].days[6].date);
-    if(A.end&&A.end.tsb>15&&(dLeft==null||dLeft>21))add("info","余力があります",
+    // 疲労は、TSBを体力（CTL）に対する割合で見る（-30%より下が高リスクの目安）
+    if(fs&&fs.key==="risk")add("warn","疲労が大きい",
+      "体力に対して疲労が大きくなっています。高強度メニューは効果が出にくく、故障のリスクも上がります。回復日を増やすか、強度を落とすことを検討してください。",
+      "TSB "+Math.round(A.end.tsb)+"（CTL "+Math.round(A.end.base)+" に対して "+Math.round(fs.pct)+"%。目安は -30% まで）");
+    if(fs&&fs.key==="transition"&&(dLeft==null||dLeft>21))add("info","余力があります",
       "疲労が抜けています。レースが近くなければ、負荷を積み増す余地があります。",
-      "週末TSB +"+Math.round(A.end.tsb));
-    if(A.tss!=null&&P[0]&&P[1]&&P[2]&&[P[0],P[1],P[2]].every(x=>x&&x.tss>0)){
+      "TSB +"+Math.round(A.end.tsb)+"（CTL "+Math.round(A.end.base)+" に対して +"+Math.round(fs.pct)+"%）");
+    if(building&&A.tss!=null)add("info","立ち上げ中です",
+      "体力の数値（CTL）がまだ小さい段階です。この間は負荷の増え方より、週に乗る回数を優先してください。短い時間でも構いません。",
+      "CTL "+r1(A.end.ctl)+"（"+this.BASE_CTL+" を超えるまでは、疲労の判定をしません）");
+    if(A.tss!=null&&P[0]&&P[1]&&P[2]&&[P[0],P[1],P[2]].every(x=>x&&x.tss>0)&&!A.inProgress){
       const v=[P[2].tss,P[1].tss,P[0].tss,A.tss];
       const mx=Math.max(...v),mn=Math.min(...v);
       const ctlUp=A.end&&P[2].end?A.end.ctl-P[2].end.ctl:null;
@@ -2153,7 +2766,8 @@ const app={
     });
 
     /* --- 実行 --- */
-    if(A.pct!=null&&A.pct<70&&P[0]&&P[0].pct!=null&&P[0].pct<70)
+    // 進行中の週は、予定日が3件以上過ぎてから判定する（週の初めに誤って出さない）
+    if(A.pct!=null&&A.pct<70&&P[0]&&P[0].pct!=null&&P[0].pct<70&&(!A.inProgress||A.due>=3))
       add("caution","計画の消化率が2週連続で低い",
         "計画が実際の生活に対して過大な可能性があります。本数や時間を現実的な量に見直すことを検討してください。",
         "達成率 "+P[0].pct+"% → "+A.pct+"%");
@@ -2177,14 +2791,15 @@ const app={
     const fh=this.data.athlete.ftpHistory||[];
     if(fh.length){
       const lastFtp=fh[fh.length-1].date;
-      const days=Math.floor((new Date(all[i].days[6].date+"T00:00:00")-new Date(lastFtp+"T00:00:00"))/86400000);
+      const refDay=all[i].days[6].date>this.todayStr()?this.todayStr():all[i].days[6].date;   // 進行中の週は今日まで
+      const days=Math.floor((new Date(refDay+"T00:00:00")-new Date(lastFtp+"T00:00:00"))/86400000);
       if(days>=56)add("info","FTPを長く更新していません",
         "FTPがずれていると、ゾーンもTSSも実態とずれます。再測定を検討してください。",
         "前回の更新から "+days+"日");
     }
 
     /* --- 良い兆候 --- */
-    if(A.pct!=null&&A.pct>=90&&P[0]&&P[0].pct!=null&&P[0].pct>=90)
+    if(A.pct!=null&&A.pct>=90&&P[0]&&P[0].pct!=null&&P[0].pct>=90&&(!A.inProgress||A.due>=3))
       add("good","計画をよく消化できています",
         "計画と生活が噛み合っています。この状態なら少しずつ負荷を上げていけます。",
         "達成率 "+P[0].pct+"% → "+A.pct+"%");
@@ -2234,7 +2849,11 @@ const app={
     const p=this.pmcOn(today);
     if(p){
       L.push("■ 現在のコンディション");
-      L.push("CTL(体力) "+Math.round(p.ctl)+" ／ ATL(疲労) "+Math.round(p.atl)+" ／ TSB(調子) "+(p.tsb>0?"+":"")+Math.round(p.tsb));
+      L.push("CTL(体力) "+r1(p.ctl)+" ／ ATL(疲労) "+r1(p.atl)+" ／ TSB(調子) "+(p.tsb>0?"+":"")+r1(p.tsb));
+      const fs=this.formStatus(p), ref=this.ctlOn(this.addDays(today,-7));
+      L.push("アプリの判定: "+fs.label+(fs.pct!=null?"（TSBは体力の "+(fs.pct>0?"+":"")+Math.round(fs.pct)+"%。-30%より下を「疲労が大きい」、-30〜-10%を「ちょうどよい負荷」としています）"
+        :"（CTLが "+this.BASE_CTL+" 未満の間は、疲労の判定をせず、乗る回数を優先する段階としています）"));
+      if(ref!=null)L.push("CTLの増え方: 直近7日で "+(p.ctl-ref>=0?"+":"")+r1(p.ctl-ref)+"（増やしすぎの目安は週 +"+this.RAMP_MAX+" 超）");
       const warm=this.pmcWarmupDays();
       if(warm>0)L.push("※記録開始から日が浅く、CTLはまだ立ち上がり途中（あと"+warm+"日）。数値は過小評価ぎみです。");
     }
@@ -2249,6 +2868,7 @@ const app={
       L.push("■ 記録のある直近"+recent.length+"週");
       L.push("※連続した4週とは限りません。空白期間がある場合は行末に表示します。");
       L.push("※体調は5段階（5:絶好調 4:良い 3:ふつう＝平常値 2:だるい 1:不調）、起床直後の自己評価です。");
+      L.push("※達成率は「今日までに予定していた分」に対する割合です。行末の内訳は ✓予定どおり（予定の80〜120%）／△一部・多め／×未実施。");
       L.push("週            | TSS  | 前週比 | 時間  | 達成率 | RPE | 体調 | 睡眠 | 週末CTL/TSB");
       const byStart={}; all.forEach(w=>{ byStart[w.weekStartDate]=w; });
       recent.forEach((w,i)=>{
@@ -2265,7 +2885,7 @@ const app={
           const g=Math.round((new Date(w.weekStartDate+"T00:00:00")-new Date(all[gi-1].weekStartDate+"T00:00:00"))/(86400000*7));
           if(g>1)gapNote="   ← 前の記録から"+(g-1)+"週空き";
         }
-        const shortN=w.days.reduce((t,d)=>t+(d.sessions||[]).filter(s=>s.actual&&s.actual.done&&s.actual.short).length,0);
+        const shortN=A.shortN;
         L.push(this.fmtYMD(w.weekStartDate)+"〜 | "
           +(A.tss!=null?String(Math.round(A.tss)).padStart(4):"   -")+" | "
           +(pct!=null?((pct>0?"+":"")+Math.round(pct)+"%").padStart(5):"    -")+" | "
@@ -2274,7 +2894,9 @@ const app={
           +String(r1(A.rpe)).padStart(3)+" | "+String(r1(A.cond)).padStart(4)+" | "
           +String(r1(A.sleep)).padStart(4)+" | "
           +(A.end?Math.round(A.end.ctl)+" / "+(A.end.tsb>0?"+":"")+Math.round(A.end.tsb):"-")
-          +(shortN?"   （うち短縮版"+shortN+"件）":"")
+          +(A.total?"   内訳 ✓"+A.comp.ok+" △"+(A.comp.part+A.comp.off)+" ×"+A.comp.miss:"")
+          +(shortN?"（うち短縮版"+shortN+"件）":"")
+          +(A.inProgress?"   ← 今週（進行中）":"")
           +gapNote);
       });
       // 強度分布と成長指標（Garminのゾーン滞在時間から）
@@ -2343,13 +2965,14 @@ const app={
     L.push("■ 返答のお願い");
     L.push("上の対象週のプランを提案してください。最後に、下記の形式のJSONをコードブロックで1つだけ出力してください（アプリに貼り付けて取り込みます）。");
     L.push('{"type":"ridelog-plan","weekStartDate":"'+tgt+'","weekLabel":"週の名前","targetHours":4,');
-    L.push(' "days":[{"i":0,"sessions":[]},{"i":1,"sessions":[{"menuId":"sst","workMin":10,"sets":2,"restMin":5,');
-    L.push('   "note":"Zwift '+this.watts(88,94)+'。ウォームアップ10分→本編→クールダウン10分",');
-    L.push('   "short":{"workMin":10,"sets":1,"restMin":5,"note":"Zwift '+this.watts(88,94)+'。ウォームアップ5分→本編1本→クールダウン5分"}}]}],');
+    L.push(' "days":[{"i":0,"sessions":[]},{"i":1,"sessions":[{"menuId":"sst","workMin":10,"sets":2,"restMin":5,"totalMin":45,');
+    L.push('   "note":"Zwift '+this.watts(88,94).replace("–","-")+'。ウォームアップ10分→10分×2本（間に5分）→クールダウン10分",');
+    L.push('   "short":{"workMin":10,"sets":1,"restMin":5,"totalMin":20,"note":"Zwift '+this.watts(88,94).replace("–","-")+'。ウォームアップ5分→10分×1本→クールダウン5分"}}]}],');
     L.push(' "newMenus":[]}');
     L.push("・i は 0=月 〜 6=日。sessions が空の日は休養日になります。");
     L.push("・連続系メニュー（recovery/endurance/tempo）は workMin/sets/restMin ではなく durationMin を使ってください。");
-    L.push("・各メニューの note は「Zwift ○○W。」で始め、続けて具体的な手順（何分・何W・どの順番か）を書いてください。WU・CDなどの略語は使わず、ウォームアップ・クールダウンと日本語で書いてください。");
+    L.push("・totalMin には、ウォームアップとクールダウンを含めた全体の時間（分）を入れてください。アプリが「使える時間」に収まるかを確認します。");
+    L.push("・各メニューの note は「Zwift ○○W。」で始め、続けて具体的な手順（何分・何W・どの順番か）を「→」でつないで書いてください。WU・CDなどの略語は使わず、ウォームアップ・クールダウンと日本語で書いてください。");
     L.push("・各メニューに、時間が取れない日のための短縮版 short を付けてください（20〜30分程度。連続系は durationMin、インターバル系は workMin/sets/restMin）。short の note にも同じ書式で手順を書いてください。");
     L.push("・上記のIDに無いメニューを使いたい場合のみ newMenus に定義を追加してください");
     L.push('  （形式: {"id":"半角英数","name":"名前","cat":"分類","zone":"Z4","pMin":91,"pMax":105,"cad":"88-92",');
@@ -2365,14 +2988,14 @@ const app={
   showCopyFallback(text){
     this.openModal("コピーしてください",
       '<p style="font-size:.82rem">この端末では自動コピーができませんでした。下の内容を選択してコピーしてください。</p>'
-      +'<textarea id="cpTa" rows="10" readonly style="font-size:11px">'+this.esc(text)+'</textarea>',()=>{},"閉じる");
+      +'<textarea id="cpTa" rows="10" readonly style="font-size:12px">'+this.esc(text)+'</textarea>',()=>{},"閉じる");
     const ta=document.getElementById("cpTa"); if(ta){ta.select();}
   },
   copyCoachSummary(){ this.copyText(this.coachSummary(),"サマリーをコピーしました。AIとの会話に貼り付けて相談してください。"); },
   previewCoachSummary(){
     this.openModal("AIに渡すサマリー",
       '<p style="font-size:.8rem;color:var(--sub)">この内容がコピーされます。</p>'
-      +'<textarea rows="14" readonly style="font-size:10.5px">'+this.esc(this.coachSummary())+'</textarea>',()=>{},"閉じる");
+      +'<textarea rows="14" readonly style="font-size:12px">'+this.esc(this.coachSummary())+'</textarea>',()=>{},"閉じる");
   },
   /* ===================================================================
      AIが返したプランJSONの取り込み
@@ -2429,6 +3052,7 @@ const app={
         const spec=o=>{
           const p={};
           if(!o||typeof o!=="object")return p;
+          if(n(o.totalMin))p.totalMin=n(o.totalMin);      // ウォームアップ・クールダウン込みの全体の時間（任意）
           if(m.st.type==="c"){ if(n(o.durationMin))p.durationMin=n(o.durationMin); }
           else{
             if(n(o.workMin))p.workMin=n(o.workMin);
@@ -2479,6 +3103,29 @@ const app={
               +(s.short?' <span style="color:var(--sky)">（短縮版 '+this.esc(this.specText(m,s.short))+'）</span>':'');}).join(" ／ "):'<span style="color:var(--sub)">休養</span>')+'</div>';
     });
     h+='</div>';
+    // 使える時間に収まるか
+    const menuOf=id=>this.data.menus.find(x=>x.id===id)||res.newMenus.find(x=>x.id===id);
+    const av=this.availOf(res.mon), issues=[];
+    if(av){
+      res.days.forEach((ss,i)=>{
+        const lim=av.mins[i]; if(lim==null||!ss.length)return;
+        const dt=this.addDays(res.mon,i), lab='<b>'+DAYS_JP[new Date(dt+"T00:00:00").getDay()]+'</b> '+this.fmtMD(dt);
+        const need=Math.round(ss.reduce((t,q)=>t+this.estTotalMin(menuOf(q.menuId),q.planned,false),0));
+        if(Number(lim)===0){ issues.push(lab+'：「不可」の日に予定があります'); return; }
+        if(need>Number(lim)){
+          const sh=ss.every(q=>q.short)?Math.round(ss.reduce((t,q)=>t+this.estTotalMin(menuOf(q.menuId),q.short,true),0)):null;
+          issues.push(lab+'：使える時間 '+lim+'分に対して、約'+need+'分の予定です'+(sh!=null&&sh<=Number(lim)?'（短縮版 約'+sh+'分なら収まります）':''));
+        }
+      });
+      h+=issues.length
+        ?'<div class="callout co-cau" style="font-size:.8rem"><b>⚠ 使える時間に収まらない日があります</b><br>'+issues.join("<br>")+'<br><span style="color:var(--sub)">このまま取り込むこともできます。AIに「○曜を短くして」と頼むと、直したプランをもらえます。</span></div>'
+        :'<div class="callout co-good" style="font-size:.8rem">✓ どの日も、入力した「使える時間」に収まっています。</div>';
+    }
+    // 負荷の見通し（予定TSSと、こなした場合のCTL）
+    const ov={}; let ovSum=0;
+    res.days.forEach((ss,i)=>{ const t=ss.reduce((x,q)=>x+this.sessTSS(menuOf(q.menuId),q.planned),0); ov[this.addDays(res.mon,i)]=t; ovSum+=t; });
+    const ol=this.ctlOutlook(res.mon,ov);
+    h+=ol?this.outlookHtml(ol):'<div class="outlook">予定TSS 約'+Math.round(ovSum)+'</div>';
     if(exists)h+='<div class="callout co-info" style="font-size:.8rem">この週はすでにあります。<b>未実施の予定だけを差し替え</b>ます。実施済みのメニュー・ライド記録・体調・メモはそのまま残ります。</div>';
     box.innerHTML=h;
     document.getElementById("mOK").textContent=exists?"予定を差し替えて取り込む":"取り込む";
@@ -2549,19 +3196,21 @@ const app={
     const prevWk=this.data.weeks.find(w=>w.weekStartDate===this.addDays(wk.weekStartDate,-7));
     const prev=prevWk?this.weekTSS(prevWk):null;
     const pct=(prev!=null&&prev>0)?Math.round((tss/prev-1)*100):null;
-    const end=this.pmcOn(wk.days[wk.days.length-1].date);
-    let h='<h2>負荷（TSS） '+this.weekRange(wk)+'</h2><div class="grid3">'
+    const A=this.weekAgg(wk), end=A.end, ramp=A.ramp, hot=ramp!=null&&ramp>this.RAMP_MAX;
+    const n1=v=>Math.abs(v)<10?Math.round(v*10)/10:Math.round(v);
+    let h='<h2>負荷（TSS） '+this.weekRange(wk)+'</h2><div class="tiles t2">'
       +'<div class="stat"><div class="num">'+Math.round(tss)+'</div><div class="lbl">週間TSS</div></div>'
-      +'<div class="stat"><div class="num" style="'+(pct!=null&&pct>15?'color:var(--orange)':'')+'">'+(pct==null?"--":(pct>0?"+":"")+pct+'<small>%</small>')+'</div><div class="lbl">'+(pct==null?'前週比 <span style="font-size:.9em">(前週の記録なし)</span>':'前週比')+'</div></div>'
-      +'<div class="stat"><div class="num">'+(end?Math.round(end.ctl):"--")+'</div><div class="lbl">週末CTL</div></div></div>';
-    // ランプレートの目安は週あたり +5〜10%。超える週は指導者が気づけるようにする
-    if(pct!=null&&pct>15)h+='<div class="callout co-warn" style="font-size:.78rem">前週から <b>+'+pct+'%</b> 増えています。負荷の増加は週 +5〜10% 程度が目安とされます。翌週は据え置くか、回復週の挿入を検討してください。</div>';
-    else if(pct!=null&&pct<-30)h+='<div class="callout co-info" style="font-size:.78rem">前週から '+pct+'% 減っています。意図した回復週なら問題ありません。</div>';
+      +'<div class="stat"><div class="num">'+(pct==null?"--":(pct>0?"+":"")+pct+'<small>%</small>')+'</div><div class="lbl">'+(pct==null?'前週比（前週の記録なし）':'前週比')+'</div></div>'
+      +'<div class="stat"><div class="num">'+(end?n1(end.ctl):"--")+'</div><div class="lbl">'+(A.inProgress?'今日のCTL':'週末CTL')+'</div></div>'
+      +'<div class="stat"><div class="num" style="'+(hot?'color:var(--red)':'')+'">'+(ramp==null?"--":(ramp>=0?"+":"")+n1(ramp))+'</div><div class="lbl">CTLの増え方（7日）</div></div></div>';
+    // 増やしすぎは CTL の増え方で見る（週 +5〜8 が適正、8 を超えると増やしすぎとされる）
+    if(hot)h+='<div class="callout co-warn" style="font-size:.82rem">CTLが7日で <b>+'+n1(ramp)+'</b> 増えています。目安は週 +5〜8 までです。次の週は据え置くか、軽めの週を挟むことを検討してください。</div>';
+    else if(pct!=null&&pct<-30&&!A.inProgress)h+='<div class="callout co-info" style="font-size:.82rem">前週から '+pct+'% 減っています。意図した回復週なら問題ありません。</div>';
     // 強度分布（Garminのゾーン滞在時間から）
     const z=this.weekZones(wk), p=z?polarize(z):null;
     if(p){
-      h+='<h2>強度分布 '+this.weekRange(wk)+'</h2><div class="card">'+this.zoneBarHtml(z,"今週の合計 "+this.fmtMin(Math.round(p.total/60)))
-        +'<p style="font-size:.76rem;color:var(--sub);margin:8px 0 0">低強度が8割前後、高強度が2割弱という配分が広く目安とされます（ポラライズド）。中強度が厚いと「疲れる割に伸びにくい」状態になりやすいとされます。</p></div>';
+      h+='<h2>強度分布 '+this.weekRange(wk)+'</h2><div class="card">'+this.zoneBarHtml(z,"この週の合計 "+this.fmtMin(Math.round(p.total/60)))
+        +'<p style="font-size:.78rem;color:var(--sub);margin:8px 0 0">低強度が8割前後、高強度が2割弱という配分が広く目安とされます（ポラライズド）。中強度が厚いと「疲れる割に伸びにくい」状態になりやすいとされます。</p></div>';
     }
     // 成長の質（EF・デカップリング）
     const q=this.weekQuality(wk);
@@ -2570,7 +3219,7 @@ const app={
         +(q.ef!=null?'<div class="stat"><div class="num" style="font-size:1.3rem">'+q.ef.toFixed(2)+'</div><div class="lbl">EF（NP÷心拍）</div></div>':'')
         +(q.decoupling!=null?'<div class="stat"><div class="num" style="font-size:1.3rem">'+q.decoupling.toFixed(1)+'<small>%</small></div><div class="lbl">デカップリング</div></div>':'')
         +'</div>'
-        +'<p style="font-size:.74rem;color:var(--sub)">EFは同じ心拍で出せる出力の指標で、上がるほど有酸素能力の向上を示します。デカップリングは後半のドリフトで、5%未満なら持久力が保てている目安とされます。</p>';
+        +'<p style="font-size:.78rem;color:var(--sub)">EFは同じ心拍で出せる出力の指標で、上がるほど有酸素能力の向上を示します。デカップリングは後半のドリフトで、5%未満なら持久力が保てている目安とされます。</p>';
     }
     return h;
   },
@@ -2630,7 +3279,7 @@ const app={
         +'<td>'+(r.dist?r.dist.toFixed(0)+'km':"-")+'</td>'
         +'<td><button class="btn-ghost btn-sm" onclick="app.openWeekReview(\''+r.w.weekStartDate+'\')">週間で見る</button></td></tr>';
     });
-    html+='</table><p style="font-size:.7rem;color:var(--sub)">※月をまたぐ週は、この月に含まれる日だけを集計しています。</p></div>';
+    html+='</table><p style="font-size:.78rem;color:var(--sub)">※月をまたぐ週は、この月に含まれる日だけを集計しています。</p></div>';
     html+='<h2>この月の気づき・メモ <span class="h2-range">'+y+'年'+mo+'月</span></h2>';
     let notes="";
     noteDays.forEach(x=>{
@@ -2643,11 +3292,7 @@ const app={
     html+=notes||'<div class="card" style="color:var(--sub)">この月の気づきはまだ記録されていません。</div>';
     document.getElementById("revMonthBody").innerHTML=html;
   },
-  openWeekReview(wkStart){
-    this.setRevView("week");
-    const sel=document.getElementById("revWeekSel");
-    if([...sel.options].some(o=>o.value===wkStart)){ sel.value=wkStart; this.renderReview(); }
-  },
+  openWeekReview(wkStart){ this._revWeek=wkStart; this.setRevView("week"); },
   openMonthReview(ym){ this.revMonth=ym; this.setRevView("month"); },
   weeklyStats(){
     return [...this.data.weeks].sort((a,b)=>a.weekStartDate.localeCompare(b.weekStartDate)).map(w=>{
@@ -2800,7 +3445,7 @@ const app={
         const a=(fh[0].ftpW/wh[0].weightKg).toFixed(2),b=(fh[fh.length-1].ftpW/wh[wh.length-1].weightKg).toFixed(2),d=(b-a).toFixed(2);
         html+='<tr><td>W/kg</td><td>'+a+'</td><td style="color:var(--orange);font-weight:700">'+b+'</td><td style="color:'+(d>=0?"var(--green)":"var(--red)")+'">'+(d>=0?"+":"")+d+'</td></tr>';
       }
-      html+='</table><p style="font-size:.7rem;color:var(--sub)">※この年に記録されたFTP・体重の最初と最新の値を比較しています。</p></div>';
+      html+='</table><p style="font-size:.78rem;color:var(--sub)">※この年に記録されたFTP・体重の最初と最新の値を比較しています。</p></div>';
     }
     // 月別の内訳(時間バー付き)
     const maxMin=Math.max(...months.map(x=>x.min),1);
@@ -2815,7 +3460,7 @@ const app={
         +'<td>'+(M.total?M.done+'/'+M.total:"-")+'</td>'
         +'<td>'+(has?'<button class="btn-ghost btn-sm" onclick="app.openMonthReview(\''+ym+'\')">月間で見る</button>':"")+'</td></tr>';
     });
-    html+='</table><p style="font-size:.7rem;color:var(--sub)">時間のバーは、最も多い月を100%とした割合です。</p></div>';
+    html+='</table><p style="font-size:.78rem;color:var(--sub)">時間のバーは、最も多い月を100%とした割合です。</p></div>';
     document.getElementById("revYearBody").innerHTML=html;
   },
 
@@ -2831,7 +3476,9 @@ const app={
     document.getElementById("s-race").value=r.name||"";
     document.getElementById("s-racedate").value=r.date||"";
     document.getElementById("s-goal").value=r.goal||"";
-    document.getElementById("s-lastexp").textContent="前回のエクスポート: "+(this.data.lastExport||"まだありません");
+    document.getElementById("s-lastexp").textContent="前回の書き出し: "+(this.data.lastExport||"まだありません");
+    document.getElementById("s-persist").innerHTML=this.persistHtml()
+      +(this.isIOS()?'<br>開き方: '+(this.isStandalone()?'<b style="color:var(--green)">ホーム画面のアイコン</b>（7日ルールの対象外です）':'<b style="color:var(--orange)">Safari</b>（7日間開かないと記録が消えることがあります。ホーム画面のアイコンから開いてください）'):'');
     const sd=a.pmcSeed||{};
     document.getElementById("s-seedctl").value=sd.ctl??"";
     document.getElementById("s-seedatl").value=sd.atl??"";
@@ -2848,17 +3495,17 @@ const app={
   histTable(arr,key,unit,extra){
     if(!arr||!arr.length)return'<p style="font-size:.78rem;color:var(--sub)">履歴なし</p>';
     return '<table><tr><th>日付</th><th>値</th>'+(extra?"<th>方法</th>":"")+'</tr>'
-      +[...arr].reverse().map(h=>'<tr><td>'+h.date+'</td><td style="color:var(--orange);font-weight:700">'+h[key]+unit+'</td>'+(extra?'<td style="font-size:.75rem">'+this.esc(h[extra]||"")+'</td>':"")+'</tr>').join("")+'</table>';
+      +[...arr].reverse().map(h=>'<tr><td>'+h.date+'</td><td style="color:var(--orange);font-weight:700">'+h[key]+unit+'</td>'+(extra?'<td style="font-size:.78rem">'+this.esc(h[extra]||"")+'</td>':"")+'</tr>').join("")+'</table>';
   },
   saveProfile(){
     const a=this.data.athlete;
     a.name=document.getElementById("s-name").value;
     const h=document.getElementById("s-height").value; if(h)a.heightCm=Number(h);
-    this.save(); alert("保存しました"); this.renderHead();
+    this.save(); this.renderHead(); this.notice("保存しました。");
   },
   updateFtp(){
     const v=document.getElementById("s-ftp").value;
-    if(!v||Number(v)<=0){alert("FTPの値を入力してください");return;}
+    if(!v||Number(v)<=0){this.notice("FTPの値を入力してください。");return;}
     const a=this.data.athlete;
     a.currentFtpW=Number(v);
     // 同じ日にもう一度更新した場合は、その日の履歴を上書きする（2行にしない）
@@ -2868,19 +3515,19 @@ const app={
     else a.ftpHistory.push({date:today,ftpW:Number(v),testMethod:method,note:""});
     a.ftpHistory.sort((x,y)=>x.date.localeCompare(y.date));
     this.save(); document.getElementById("s-ftp").value="";
-    alert("FTPを "+v+"W に更新しました。全メニューのワット数が再計算されます。");
     this.renderSettings();
+    this.notice("FTPを "+v+"W に更新しました。これからのメニューのワット数が再計算されます。<br><span style=\"font-size:.85em;color:var(--sub)\">Zwift・intervals.icu・Edge のFTPも同じ値に合わせておくと、数字がそろいます。</span>");
   },
   updateWeight(){
     const v=document.getElementById("s-weight").value;
-    if(!v||Number(v)<=0){alert("体重を入力してください");return;}
+    if(!v||Number(v)<=0){this.notice("体重を入力してください。");return;}
     const a=this.data.athlete;
     a.currentWeightKg=Number(v);
     const d=this.todayStr(); const ex=a.weightHistory.find(h=>h.date===d);
     if(ex)ex.weightKg=Number(v); else a.weightHistory.push({date:d,weightKg:Number(v),note:""});
     this.save(); document.getElementById("s-weight").value="";
-    alert("体重を更新しました。W/kg: "+(a.currentFtpW/a.currentWeightKg).toFixed(2));
     this.renderSettings();
+    this.notice("体重を更新しました。W/kg: "+(a.currentFtpW/a.currentWeightKg).toFixed(2));
   },
   saveRace(){
     this.data.athlete.targetRace={
@@ -2888,7 +3535,7 @@ const app={
       date:document.getElementById("s-racedate").value,
       goal:document.getElementById("s-goal").value
     };
-    this.save(); this.renderHead(); alert("目標を保存しました");
+    this.save(); this.renderHead(); this.notice("目標を保存しました。");
   },
 
   /* ---------- エクスポート / インポート ---------- */
@@ -2940,14 +3587,14 @@ const app={
   },
   exportModalShow(){
     const json=JSON.stringify(this.data);
-    this.openModal("データの書き出し (iPhone)",
-      '<p style="font-size:.82rem">この端末ではファイルの自動保存ができないため、データをコピーして共有します。</p>'
+    this.openModal("データの書き出し",
+      '<p style="font-size:.84rem">この端末ではファイルの自動保存ができないため、データをコピーして保存します。</p>'
       +'<button class="btn-p" id="expCopy" style="width:100%">📋 データをコピーする</button>'
       +'<p class="m-err" id="expMsg" style="color:var(--green)"></p>'
-      +'<div style="font-size:.78rem;color:var(--sub);margin-top:6px">コピーした後の共有方法（どちらでも可）:<br>'
-      +'① LINEやメールに貼り付けて送信（受け取った側は本文をファイルに保存して「読み込み」）<br>'
-      +'② Documentsで新規テキストファイルを作って貼り付け→保存→そのファイルをGoogleドライブへ共有</div>'
-      +'<textarea id="expTa" rows="4" readonly style="font-size:10px;margin-top:8px">'+this.esc(json)+'</textarea>',
+      +'<div style="font-size:.8rem;color:var(--sub);margin-top:6px">コピーした後の保存方法（どちらでも可）:<br>'
+      +'① 自分あてのメールやメモに貼り付けて保存（復元するときは、本文をファイルに保存して「読み込み」）<br>'
+      +'② 「ファイル」アプリなどで新しいテキストファイルを作って貼り付け、Googleドライブに保存</div>'
+      +'<textarea id="expTa" rows="4" readonly style="font-size:12px;margin-top:8px">'+this.esc(json)+'</textarea>',
       ()=>{},"閉じる");
     const ta=document.getElementById("expTa");
     document.getElementById("expCopy").onclick=()=>{
@@ -3016,6 +3663,8 @@ const app={
       if(!cur.avail)cur.avail={};
       Object.keys(inc.avail).forEach(k=>{ if(!cur.avail[k])cur.avail[k]=inc.avail[k]; });
     }
+    // 削除したライドの覚え書きは、両方を合わせる
+    cur.icuIgnored=[...new Set([...(cur.icuIgnored||[]),...(Array.isArray(inc.icuIgnored)?inc.icuIgnored:[])])];
     // 週はlastModifiedが新しい方を採用
     (inc.weeks||[]).forEach(iw=>{
       const i=cur.weeks.findIndex(w=>w.weekStartDate===iw.weekStartDate);
