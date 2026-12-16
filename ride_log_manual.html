@@ -8,7 +8,8 @@
 <style>
 :root{
   --bg:#0d1b2a; --bg2:#13233a; --card:#1b2f4a; --card2:#22395a; --line:#2e4a6e;
-  --txt:#e8eef6; --sub:#9db4cf; --sky:#5bc0eb; --orange:#ff9f1c; --red:#e63946; --green:#4caf7d; --z2:#219ebc;
+  --txt:#e8eef6; --sub:#9db4cf; --sky:#5bc0eb; --orange:#ff9f1c; --red:#e63946; --green:#4caf7d;
+  --z1:#8ecae6; --z2:#219ebc; --z3:#ffb703; --z4:#fb8500; --z5:#e63946; --z6:#cf4fa6; --z7:#9f86e8;
   --disp:'Bebas Neue','Oswald',sans-serif; --head:'Oswald','Noto Sans JP',sans-serif; --body:'Noto Sans JP',sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
@@ -78,19 +79,71 @@ pre{background:#0a1520;border:1px solid var(--line);border-radius:10px;padding:1
 .newbox{background:linear-gradient(90deg,rgba(255,159,28,.14),transparent);border:1px solid var(--orange);
   border-radius:12px;padding:18px 22px;margin:22px 0}
 .newbox h3{margin-top:0}
+details.newbox>summary{cursor:pointer;font-family:var(--head);font-weight:600;color:var(--sky);font-size:1.02rem}
+details.newbox[open]>summary{margin-bottom:10px}
+/* メニューの図（アプリと同じ見た目の見本） */
+.figbox{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 16px 10px;margin:14px 0;max-width:460px}
+.figcap{font-size:.82rem;color:var(--sub);margin:6px 0 0}
+.wfig{margin:6px 0 4px;line-height:1.7}
+.wfig-plot{position:relative;height:61px;border-bottom:1px solid var(--line)}
+.wfig-ftp{position:absolute;left:0;right:0;height:0;border-top:1.5px dashed var(--sub);opacity:.75}
+.wb{position:absolute;top:0;bottom:0;min-width:3px;z-index:1}
+.wb>b{position:absolute;left:0;right:2px;bottom:0;display:block;border-radius:3px 3px 0 0}
+.wb>b>span{position:absolute;top:3px;left:0;right:0;padding:0 3px;text-align:center;font-size:.78rem;font-weight:700;font-style:normal;
+  line-height:1.15;color:#0d1b2a;white-space:nowrap;overflow:hidden;visibility:hidden;font-variant-numeric:tabular-nums}
+.wb>b>span.on{visibility:visible}
+@media(max-width:400px){.wb>b>span.on{visibility:hidden}}
+.wfig-axis{position:relative;height:20px;font-size:.78rem;color:var(--sub);font-variant-numeric:tabular-nums}
+.wfig-axis span{position:absolute;top:4px;line-height:1.2;white-space:nowrap;transform:translateX(-50%)}
+.wfig-axis span::before{content:"";position:absolute;top:-4px;left:50%;width:1px;height:4px;background:var(--line)}
+.wfig-axis span.a0{transform:none}
+.wfig-axis span.a0::before{left:0}
+.wfig-axis span.a1{transform:translateX(-100%)}
+.wfig-axis span.a1::before{left:auto;right:0}
+.wfig-read{font-size:.84rem;color:var(--sub);margin-top:2px}
+.wfig-key{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;font-size:.78rem;color:var(--sub);margin-top:3px}
+.wfig-key span{white-space:nowrap}
+.wfig-key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.wfig-key i.kl{width:16px;height:0;border-radius:0;border-top:1.5px dashed var(--sub);vertical-align:4px}
+.wweek{line-height:1.7}
+.wweek-t{font-size:.86rem;font-weight:700;margin-bottom:2px}
+.wrow{display:flex;align-items:flex-end;gap:8px;padding:4px 0}
+.wrow-d{flex:0 0 60px;font-size:.78rem;color:var(--sub);line-height:1.3;white-space:nowrap}
+.wrow-d b{display:inline-block;width:1.4em;color:var(--sky);font-size:.86rem}
+.wrow-bar{flex:1;min-width:0;position:relative;height:29px;border-bottom:1px solid var(--line)}
+.wmini{position:absolute;left:0;top:0;bottom:0;display:block}
+.wmini i{position:absolute;bottom:0;display:block;min-width:2px;border-radius:2px 2px 0 0}
+.wrow-n{flex:0 0 44px;text-align:right;font-size:.78rem;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wrow-rest{flex:1;font-size:.78rem;color:var(--sub);line-height:1.3}
 </style>
 </head>
 <body>
 <header>
   <h1>RIDE <span>LOG</span></h1>
   <div class="tagline">TRAINING PLANNER &amp; LOG — 取扱説明書</div>
-  <div class="ver">2026年11月 第2版 ｜ 判定の見直し・時間が足りない日・予定の移動・データ保護 対応</div>
+  <div class="ver">2026年12月版 ｜ メニューの図（棒グラフ）対応</div>
 </header>
 
 <div class="wrap">
 
 <div class="newbox">
-<h3>この版（11月 第2版）で新しくなったこと</h3>
+<h3>この版（12月版）で新しくなったこと</h3>
+<p style="margin-top:0">プランを、文章だけでなく<b>図（棒グラフ）</b>でも見られるようにしました。Zwiftのワークアウト表示と同じ考え方で、<b>横幅が時間、高さが強度</b>です。</p>
+<div class="figbox"><div class="wfig" role="group" aria-label="メニューの図。幅は時間、高さは強度"><div class="wfig-plot"><i class="wfig-ftp" style="bottom:43px"></i><i class="wb" style="left:0.000%;width:22.222%" title="ウォームアップ ｜ 0〜10分（10分） ｜ 100W（FTPの50%）"><b style="height:21px;background:var(--z1)"><span class="on">100W</span></b></i><i class="wb" style="left:22.222%;width:22.222%" title="本編 1本目（全2本） ｜ 10〜20分（10分） ｜ 176-188W（FTPの91%）"><b style="height:39px;background:var(--z3)"><span class="on">176-188W</span></b></i><i class="wb" style="left:44.444%;width:11.111%" title="レスト ｜ 20〜25分（5分） ｜ 100W（FTPの50%）"><b style="height:21px;background:var(--z1)"><span>100W</span></b></i><i class="wb" style="left:55.556%;width:22.222%" title="本編 2本目（全2本） ｜ 25〜35分（10分） ｜ 176-188W（FTPの91%）"><b style="height:39px;background:var(--z3)"></b></i><i class="wb" style="left:77.778%;width:22.222%" title="クールダウン ｜ 35〜45分（10分） ｜ 100W（FTPの50%）"><b style="height:21px;background:var(--z1)"><span class="on">100W</span></b></i></div><div class="wfig-axis"><span class="a0" style="left:0">0</span><span style="left:33.33%">15</span><span style="left:66.67%">30</span><span class="a1" style="left:100%">45分</span></div><div class="wfig-read" data-def="全体 45分 ／ 予定TSS 約38">全体 45分 ／ 予定TSS 約38</div><div class="wfig-key"><span><i style="background:var(--z1)"></i>Z1 回復</span><span><i style="background:var(--z3)"></i>Z3 テンポ</span><span><i class="kl"></i>FTP 200W</span></div></div><p class="figcap">見本（FTP 200W、スイートスポット 10分×2本）。アプリでは、ブロックを押すと、その部分の内容が図の下に出ます。</p></div>
+<table>
+<tr><th>変わったこと</th><th>内容</th><th>章</th></tr>
+<tr><td>メニューの図</td><td>1回分のメニューの形を、棒グラフで表示。色はゾーン、点線はFTP、下の数字は時間（分）。ホーム・プラン・記録・カレンダーに出る</td><td><a href="#s9" style="color:var(--sky)">09</a></td></tr>
+<tr><td>1週間の形</td><td>1週間のメニューを、日ごとの棒グラフで一覧。プラン画面の上と、AIのプランを取り込む前の確認画面に出る</td><td><a href="#s9" style="color:var(--sky)">09</a>・<a href="#s10" style="color:var(--sky)">10</a></td></tr>
+<tr><td>AIのプランに「手順の一覧」</td><td>AIに返してもらうJSONに <code>steps</code>（何分・何Wを、どの順番で行うか）を追加。図が、AIの手順どおりの形になる。無いプランでも図は出る（時間と本数から組み立てる）</td><td><a href="#s10" style="color:var(--sky)">10</a></td></tr>
+<tr><td>AIの返答にも図</td><td>サマリーのお願い文に「文章に加えて、図も添えてください」を追加</td><td><a href="#s10" style="color:var(--sky)">10</a></td></tr>
+<tr><td>Z6・Z7の色</td><td>暗い背景でほとんど見えなかったため、明るい色（Z6＝赤紫、Z7＝紫）に変更</td><td>—</td></tr>
+</table>
+<p style="font-size:.9rem;color:var(--sub);margin-bottom:0">これまでのデータは、そのまま使えます。すでに取り込んであるプランにも図が出ます。</p>
+</div>
+
+<details class="newbox">
+<summary>前の版（11月 第2版）で新しくなったこと</summary>
+
 <p style="margin-top:0">TrainingPeaks・intervals.icu・TrainerRoad など、プロ向けのトレーニングアプリのやり方と見比べて、<b>判定の基準・画面の見やすさ・手間の少なさ</b>を見直しました。11月版（第1版）で入った自動照合・使える時間・短縮版・休止明けの案内は、そのまま使えます。</p>
 <table>
 <tr><th>変わったこと</th><th>内容</th><th>章</th></tr>
@@ -119,7 +172,7 @@ pre{background:#0a1520;border:1px solid var(--line);border-radius:10px;padding:1
 <li>「使える時間」の選択欄の文字を16pxにし、iPhoneで画面が拡大されないようにした</li>
 </ul>
 <p style="font-size:.88rem;color:var(--sub);margin-bottom:0">データはそのまま引き継がれます。GitHubには <code>index.html</code> と、新しく加わった <code>apple-touch-icon.png</code>（ホーム画面用のアイコン）をアップロードしてください。</p>
-</div>
+</details>
 
 <div class="toc">
 <h3>目次</h3>
@@ -128,19 +181,19 @@ pre{background:#0a1520;border:1px solid var(--line);border-radius:10px;padding:1
 <li><a href="#s2"><span class="toc-no">02</span>セットアップと最初の設定</a></li>
 <li><a href="#s3"><span class="toc-no">03</span>画面ガイド — 6つの画面の役割<span class="new">更新</span></a></li>
 <li><a href="#s4"><span class="toc-no">04</span>1週間の回し方（基本サイクル）</a></li>
-<li><a href="#s5"><span class="toc-no">05</span>Garmin連携 — ライドを取り込む<span class="new">更新</span></a></li>
-<li><a href="#s6"><span class="toc-no">06</span>負荷を数値で管理する — NP・TSS・CTL/ATL/TSB<span class="new">更新</span></a></li>
+<li><a href="#s5"><span class="toc-no">05</span>Garmin連携 — ライドを取り込む</a></li>
+<li><a href="#s6"><span class="toc-no">06</span>負荷を数値で管理する — NP・TSS・CTL/ATL/TSB</a></li>
 <li><a href="#s7"><span class="toc-no">07</span>強度分布と質の指標</a></li>
 <li><a href="#s8"><span class="toc-no">08</span>主観データの付け方 — 体調とRPE</a></li>
 <li><a href="#s9"><span class="toc-no">09</span>週間プランの作り方と短縮版<span class="new">更新</span></a></li>
 <li><a href="#s10"><span class="toc-no">10</span>AIコーチと相談する<span class="new">更新</span></a></li>
-<li><a href="#s11"><span class="toc-no">11</span>忙しい週と休止明けの回し方<span class="new">更新</span></a></li>
-<li><a href="#s12"><span class="toc-no">12</span>自動の気づき — アプリが検出する17項目<span class="new">更新</span></a></li>
+<li><a href="#s11"><span class="toc-no">11</span>忙しい週と休止明けの回し方</a></li>
+<li><a href="#s12"><span class="toc-no">12</span>自動の気づき — アプリが検出する17項目</a></li>
 <li><a href="#s13"><span class="toc-no">13</span>レビューの読み方</a></li>
 <li><a href="#s14"><span class="toc-no">14</span>FTP・体重の更新</a></li>
-<li><a href="#s15"><span class="toc-no">15</span>データを守るための重要な注意<span class="new">更新</span></a></li>
-<li><a href="#s16"><span class="toc-no">16</span>困ったときは（Q&amp;A）</a></li>
-<li><a href="#s17"><span class="toc-no">17</span>用語ミニ解説</a></li>
+<li><a href="#s15"><span class="toc-no">15</span>データを守るための重要な注意</a></li>
+<li><a href="#s16"><span class="toc-no">16</span>困ったときは（Q&amp;A）<span class="new">更新</span></a></li>
+<li><a href="#s17"><span class="toc-no">17</span>用語ミニ解説<span class="new">更新</span></a></li>
 </ol>
 </div>
 
@@ -247,9 +300,9 @@ Garmin連携に使うAPIキーは<b>この端末の中の、練習データと�
 <p style="margin-top:0">よく見るものから順に並んでいます。</p>
 <ol>
 <li><b>お知らせ</b>（必要なときだけ）— ホーム画面以外から開いている／休止明けの案内／自転車以外の記録の整理／RPEの入れ忘れ</li>
-<li><b>今日のメニュー</b><span class="new">更新</span> — 予定と目標ワット、<b>メニューの形の図</b>（幅＝時間、高さ＝強度）、<b>番号つきの手順</b>、短縮版。<span class="kbd">⏱ 時間が足りない</span>と<span class="kbd">→ 別の日に移す</span>のボタンつき。予定が無い日は、次の予定を表示</li>
-<li><b>今週の進捗</b><span class="new">更新</span> — 1週間の帯（<span style="color:var(--green)">✓</span>予定どおり／<span style="color:var(--orange)">△</span>一部・多め／<span style="color:var(--red)">×</span>未実施／●これから／＋予定外のライド）、今日までの達成率、実施時間、TSS。曜日を押すとその日の記録へ</li>
-<li><b>コンディション</b><span class="new">更新</span> — CTL・ATL・TSB。その下に<b>判定の言葉</b>（ちょうどよい負荷／疲労が大きい／立ち上げ中 など）と<b>CTLの増え方</b></li>
+<li><b>今日のメニュー</b><span class="new">更新</span> — 予定と目標ワット、<b>メニューの図</b>（横幅＝時間、高さ＝強度、色＝ゾーン、点線＝FTP。ブロックを押すと、その部分の内容が出る）、<b>番号つきの手順</b>、短縮版。<span class="kbd">⏱ 時間が足りない</span>と<span class="kbd">→ 別の日に移す</span>のボタンつき。予定が無い日は、次の予定を表示</li>
+<li><b>今週の進捗</b> — 1週間の帯（<span style="color:var(--green)">✓</span>予定どおり／<span style="color:var(--orange)">△</span>一部・多め／<span style="color:var(--red)">×</span>未実施／●これから／＋予定外のライド）、今日までの達成率、実施時間、TSS。曜日を押すとその日の記録へ</li>
+<li><b>コンディション</b> — CTL・ATL・TSB。その下に<b>判定の言葉</b>（ちょうどよい負荷／疲労が大きい／立ち上げ中 など）と<b>CTLの増え方</b></li>
 <li><b>確認したいこと</b> — 直近週の気づきのうち、要対応のものだけ</li>
 <li><b>基準値</b> — FTPとW/kg。目標レースを設定しているときだけ、残り日数も表示</li>
 </ol>
@@ -267,9 +320,10 @@ Garmin連携に使うAPIキーは<b>この端末の中の、練習データと�
 <div class="card screen-card">
 <h3><span class="tab">▦ プラン</span>週を組む</h3>
 <ul>
-<li><b>週間表示</b> — 曜日ごとにメニューを追加・編集・削除。終わった日のメニューには<b>達成度のラベル</b>（予定どおり／一部実施／未実施 など）が付く。未実施のメニューは<span class="kbd">別の日に移す</span>で移動できる</li>
-<li><b>予定TSSと見通し</b><span class="new">NEW</span> — その週の予定の負荷の見積もりと、こなした場合の週末のCTL</li>
-<li><b>月間カレンダー</b> — 全体の俯瞰。右上の印が達成度（✓・△・×）。日付タップでその日の詳細</li>
+<li><b>1週間の形</b><span class="new">NEW</span> — 1週間のメニューを、日ごとの棒グラフで一覧（横幅＝時間、高さ＝強度）。どの日が長く、どの日がきついかが一目で分かる</li>
+<li><b>週間表示</b><span class="new">更新</span> — 曜日ごとにメニューを追加・編集・削除。メニューごとに<b>図</b>が付く。終わった日のメニューには<b>達成度のラベル</b>（予定どおり／一部実施／未実施 など）が付く。未実施のメニューは<span class="kbd">別の日に移す</span>で移動できる</li>
+<li><b>予定TSSと見通し</b> — その週の予定の負荷の見積もりと、こなした場合の週末のCTL</li>
+<li><b>月間カレンダー</b> — 全体の俯瞰。右上の印が達成度（✓・△・×）。日付タップでその日の詳細（メニューの図つき）</li>
 <li><span class="kbd">🤖 AIのプランを取り込む</span> — AIが返したJSONを貼り付けて週を作る</li>
 </ul>
 </div>
@@ -278,9 +332,9 @@ Garmin連携に使うAPIキーは<b>この端末の中の、練習データと�
 <h3><span class="tab">✎ 記録</span>実績を入れる</h3>
 <ul>
 <li><b>カレンダー</b> — 記録のある日が点で分かる。<span style="color:var(--orange)">●</span>ライド／<span style="color:var(--z2)">●</span>メニュー／<span style="color:var(--sub)">●</span>記録のみ。右上の印は達成度（<span style="color:var(--green)">✓</span>予定どおり／<span style="color:var(--orange)">△</span>一部・多め／<span style="color:var(--red)">×</span>未実施）。日付をタップで移動</li>
-<li><b>メニューの実績</b> — 実施チェック・時間・本数・平均パワー・RPE・メモ。Garminから自動で実施済みになったものには緑のタグが付き、<b>RPE欄がオレンジの枠</b>で強調される</li>
+<li><b>メニューの実績</b> — 予定の内容（図と手順）、実施チェック・時間・本数・平均パワー・RPE・メモ。Garminから自動で実施済みになったものには緑のタグが付き、<b>RPE欄がオレンジの枠</b>で強調される</li>
 <li><span class="kbd">⏱ 短縮版で実施した</span> — 短縮版があるメニューに表示。押すと短縮版の時間・本数で実施済みになる。短縮版が無いメニューには<span class="kbd">⏱ 時間が足りない</span>が出る</li>
-<li><span class="kbd">→ 別の日に移す</span><span class="new">NEW</span> — 未実施のメニューを、今日から7日先までの日に移す</li>
+<li><span class="kbd">→ 別の日に移す</span> — 未実施のメニューを、今日から7日先までの日に移す</li>
 <li><b>ライドの記録</b> — <span class="kbd">📥 Garminのライドを取り込む</span>／<span class="kbd">＋ 手入力で追加</span>。NPと時間からIF・TSSを自動計算</li>
 <li><b>1日の記録</b> — 合計練習時間・走行距離・体調・睡眠・体重・ストレッチ・筋トレ・今日の気づき</li>
 </ul>
@@ -392,7 +446,7 @@ Garminは、他社のアプリ（Zwiftなど）から来た記録を外部に渡
 <li>取り込み後の画面に、取り込んだ件数と<b>自動で実施済みにした予定の件数</b>が出ます</li>
 </ul>
 
-<h3>予定メニューとの自動照合 <span class="new">NEW</span></h3>
+<h3>予定メニューとの自動照合 </h3>
 <p>ライドを取り込んだ日に、まだ実施済みになっていない予定メニューがあれば、<b>自動で実施済み</b>にします。入る値は次のとおりです。</p>
 <table>
 <tr><th>その日の状況</th><th>自動で入るもの</th></tr>
@@ -408,7 +462,7 @@ Garminは、他社のアプリ（Zwiftなど）から来た記録を外部に渡
 <div class="co co-tip"><b>プランを後から取り込んだ場合も照合されます</b>
 先にライドを取り込み、あとからその週のプランを取り込んだときも、取り込み済みのライドと照合して実施済みにします。</div>
 
-<h3>取り込まない記録・削除した記録 <span class="new">NEW</span></h3>
+<h3>取り込まない記録・削除した記録 </h3>
 <table>
 <tr><th>場面</th><th>アプリの動き</th></tr>
 <tr><td>散歩・ランニング・筋トレなど</td><td>取り込まない（予定メニューが誤って実施済みになるのを防ぐ）</td></tr>
@@ -486,7 +540,7 @@ CTL（今日）= CTL（昨日）+（今日のTSS − CTL（昨日））÷ 42<br>
 ATL（今日）= ATL（昨日）+（今日のTSS − ATL（昨日））÷ 7
 </div>
 
-<h4>TSBの読み方 — 体力（CTL）に対する割合で見る <span class="new">更新</span></h4>
+<h4>TSBの読み方 — 体力（CTL）に対する割合で見る </h4>
 <p>以前の版は「TSBが−20より下なら疲労が深い」のように、TSBの値そのもので判定していました。この基準はCTLが100前後の人に合わせたもので、<b>体力の数値が小さい間は当てはまりません</b>。そこで intervals.icu と同じ考え方で、<b>TSBがCTLの何%にあたるか</b>で区分するようにしました。</p>
 <table>
 <tr><th>TSB ÷ CTL</th><th>アプリの表示</th><th>状態</th></tr>
@@ -503,7 +557,7 @@ ATL（今日）= ATL（昨日）+（今日のTSS − ATL（昨日））÷ 7
 <div class="co co-info"><b>休むと数値は下がります。それが正しい動きです</b>
 記録のない日はTSS=0として計算されます。休めばATLが速く下がり、TSBが回復します。CTLもゆっくり下がります。「乗らなかった日を書いていない」のではなく「乗らなかった」という情報として正しく扱われます。</div>
 
-<h3>週の負荷と、CTLの増え方 <span class="new">更新</span></h3>
+<h3>週の負荷と、CTLの増え方 </h3>
 <p>週間レビューの「負荷（TSS）」ブロックに、<b>週間TSS・前週比・CTL・CTLの増え方（7日）</b>が並びます。「増やしすぎ」の警告は、<b>CTLが7日で+8を超えたとき</b>に出ます。</p>
 
 <div class="co co-tip"><b>なぜ前週比ではなく、CTLの増え方で見るのか</b>
@@ -514,7 +568,7 @@ ATL（今日）= ATL（昨日）+（今日のTSS − ATL（昨日））÷ 7
 <div class="co co-warn"><b>前週の記録が無い週は、前週比を出しません</b>
 1か月ぶりに乗った週で「前週比 +900%」のような無意味な数字が出ないよう、<b>ちょうど1週前に記録がある場合のみ</b>比較します。無い場合は「前週比（前週の記録なし）」と表示され、サマリーには「← 前の記録から3週空き」と出ます。</div>
 
-<h3>予定TSSと、CTLの見通し <span class="new">NEW</span></h3>
+<h3>予定TSSと、CTLの見通し </h3>
 <p>プラン画面と、AIのプランの取り込み確認画面に、次の1行が出ます。</p>
 <div class="formula">予定TSS 約205 ／ このとおりにこなすと、週末のCTLは約7.3（1週間で +3.8）</div>
 <p>予定TSSは、メニューの強度（%FTPの中央値）と時間から見積もった値です。ウォームアップ・クールダウン・レストはFTPの50%として数えます。見通しのCTLが週+8を超える場合は、「増やしすぎの目安を超えます」と表示されます。あくまで見積もりで、実際のTSSはライドのNPから計算します。</p>
@@ -628,7 +682,38 @@ ATL（今日）= ATL（昨日）+（今日のTSS − ATL（昨日））÷ 7
 </ol>
 <p>1日に複数メニューを入れることもできます（例：エンデュランス走＋最後にスプリント）。各メニューの<span class="kbd">編集</span><span class="kbd">削除</span>で後から調整できます。</p>
 
-<h3>短縮版 — 時間がない日の軽い版 <span class="new">NEW</span></h3>
+<h3>メニューの図 — 形で確かめる <span class="new">NEW</span></h3>
+<p>メニューには、文章のほかに<b>図（棒グラフ）</b>が付きます。Zwiftのワークアウト表示と同じ考え方で、ひと目で「どこがきつくて、どこが休みか」が分かります。</p>
+<div class="figbox"><div class="wfig" role="group" aria-label="メニューの図。幅は時間、高さは強度"><div class="wfig-plot"><i class="wfig-ftp" style="bottom:43px"></i><i class="wb" style="left:0.000%;width:22.222%" title="ウォームアップ ｜ 0〜10分（10分） ｜ 100W（FTPの50%）"><b style="height:21px;background:var(--z1)"><span class="on">100W</span></b></i><i class="wb" style="left:22.222%;width:22.222%" title="本編 1本目（全2本） ｜ 10〜20分（10分） ｜ 176-188W（FTPの91%）"><b style="height:39px;background:var(--z3)"><span class="on">176-188W</span></b></i><i class="wb" style="left:44.444%;width:11.111%" title="レスト ｜ 20〜25分（5分） ｜ 100W（FTPの50%）"><b style="height:21px;background:var(--z1)"><span>100W</span></b></i><i class="wb" style="left:55.556%;width:22.222%" title="本編 2本目（全2本） ｜ 25〜35分（10分） ｜ 176-188W（FTPの91%）"><b style="height:39px;background:var(--z3)"></b></i><i class="wb" style="left:77.778%;width:22.222%" title="クールダウン ｜ 35〜45分（10分） ｜ 100W（FTPの50%）"><b style="height:21px;background:var(--z1)"><span class="on">100W</span></b></i></div><div class="wfig-axis"><span class="a0" style="left:0">0</span><span style="left:33.33%">15</span><span style="left:66.67%">30</span><span class="a1" style="left:100%">45分</span></div><div class="wfig-read" data-def="全体 45分 ／ 予定TSS 約38">全体 45分 ／ 予定TSS 約38</div><div class="wfig-key"><span><i style="background:var(--z1)"></i>Z1 回復</span><span><i style="background:var(--z3)"></i>Z3 テンポ</span><span><i class="kl"></i>FTP 200W</span></div></div><p class="figcap">見本（FTP 200W、スイートスポット 10分×2本）</p></div>
+<table>
+<tr><th>図の部分</th><th>意味</th></tr>
+<tr><td><b>横幅</b></td><td>時間。下の数字が、始めてからの分</td></tr>
+<tr><td><b>高さ</b></td><td>強度（FTPに対する割合）。高いほどきつい。FTPの140%より強い部分は、上端まで描く</td></tr>
+<tr><td><b>色</b></td><td>パワーゾーン（Z1〜Z7）。メニュー本来の強度の部分は、メニューのバッジと同じ色になる</td></tr>
+<tr><td><b>点線</b></td><td>FTP。点線より上に出ている部分が、FTPより強い部分</td></tr>
+<tr><td><b>ブロックの中の数字</b></td><td>目標ワット。ブロックの幅に収まる場合だけ出る（同じ手順のくり返しは、最初の1つだけ）</td></tr>
+<tr><td><b>ブロックを押す</b></td><td>その部分の内容（何本目か・何分から何分までか・何Wか）が、図の下に出る。もう一度押すと元に戻る</td></tr>
+</table>
+
+<h4>図が出る場所</h4>
+<ul>
+<li><span class="tab">⌂ ホーム</span>の今日のメニュー、<span class="tab">✎ 記録</span>の各メニュー、月間カレンダーで日付を押したときの画面</li>
+<li><span class="tab">▦ プラン</span>の週間表示 — 一番上に<b>1週間の形</b>、その下の各メニューにも図</li>
+<li>AIのプランを取り込む前の確認画面 — <b>1週間の形</b>（<a href="#s10" style="color:var(--sky)">第10章</a>）</li>
+<li><span class="kbd">⏱ 時間が足りない</span>で縮めたときの確認。「今日は短縮版で行う」を選んだ日は、ホームと記録画面の図も短縮版に変わる</li>
+</ul>
+<div class="figbox"><div class="wweek"><div class="wweek-t">1週間の形</div><div class="wrow" title="月 12/14：休養"><span class="wrow-d"><b>月</b>12/14</span><span class="wrow-rest">休養</span></div><div class="wrow" title="火 12/15：エンデュランス走 (L2) 30分"><span class="wrow-d"><b>火</b>12/15</span><span class="wrow-bar"><i class="wfig-ftp" style="bottom:20px"></i><span class="wmini" style="width:50.00%"><i style="left:0.00%;width:calc(16.67% - 1px);height:9px;background:var(--z1)"></i><i style="left:16.67%;width:calc(66.67% - 1px);height:12px;background:var(--z2)"></i><i style="left:83.33%;width:calc(16.67% - 1px);height:9px;background:var(--z1)"></i></span></span><span class="wrow-n">30分</span></div><div class="wrow" title="水 12/16：休養"><span class="wrow-d"><b>水</b>12/16</span><span class="wrow-rest">休養</span></div><div class="wrow" title="木 12/17：スイートスポット (SST) 45分"><span class="wrow-d"><b>木</b>12/17</span><span class="wrow-bar"><i class="wfig-ftp" style="bottom:20px"></i><span class="wmini" style="width:75.00%"><i style="left:0.00%;width:calc(22.22% - 1px);height:10px;background:var(--z1)"></i><i style="left:22.22%;width:calc(22.22% - 1px);height:18px;background:var(--z3)"></i><i style="left:44.44%;width:calc(11.11% - 1px);height:10px;background:var(--z1)"></i><i style="left:55.56%;width:calc(22.22% - 1px);height:18px;background:var(--z3)"></i><i style="left:77.78%;width:calc(22.22% - 1px);height:10px;background:var(--z1)"></i></span></span><span class="wrow-n">45分</span></div><div class="wrow" title="金 12/18：休養"><span class="wrow-d"><b>金</b>12/18</span><span class="wrow-rest">休養</span></div><div class="wrow" title="土 12/19：エンデュランス走 (L2) 60分"><span class="wrow-d"><b>土</b>12/19</span><span class="wrow-bar"><i class="wfig-ftp" style="bottom:20px"></i><span class="wmini" style="width:100.00%"><i style="left:0.00%;width:calc(16.67% - 1px);height:10px;background:var(--z1)"></i><i style="left:16.67%;width:calc(75.00% - 1px);height:12px;background:var(--z2)"></i><i style="left:91.67%;width:calc(8.33% - 1px);height:9px;background:var(--z1)"></i></span></span><span class="wrow-n">60分</span></div><div class="wrow" title="日 12/20：回復走 30分"><span class="wrow-d"><b>日</b>12/20</span><span class="wrow-bar"><i class="wfig-ftp" style="bottom:20px"></i><span class="wmini" style="width:50.00%"><i style="left:0.00%;width:calc(100.00% - 1px);height:9px;background:var(--z1)"></i></span></span><span class="wrow-n">30分</span></div><div class="wfig-key"><span><i style="background:var(--z1)"></i>Z1 回復</span><span><i style="background:var(--z2)"></i>Z2 エンデュランス</span><span><i style="background:var(--z3)"></i>Z3 テンポ</span><span><i class="kl"></i>FTP 200W</span><span>横幅＝時間　高さ＝強度</span></div></div></div>
+<p>「1週間の形」は、日ごとに1行です。横幅は<b>その週でいちばん長い日</b>を基準にした時間なので、どの日が長く、どの日がきついかを見比べられます。右端の数字は、その日の合計時間です。</p>
+
+<h4>図は何をもとに描くか</h4>
+<table>
+<tr><th>プランの中身</th><th>図の描き方</th></tr>
+<tr><td>AIのプランに<b>手順の一覧</b>（<code>steps</code>）がある</td><td>手順のとおりに描く（ウォームアップ何分・何W → 本編 → レスト → クールダウン）</td></tr>
+<tr><td>手順の一覧が無い<br><span style="color:var(--sub);font-size:.85em">手で入れたメニュー、11月版までに取り込んだプラン</span></td><td>時間・本数・レスト・全体の時間から組み立てる。ウォームアップとクールダウンは、全体の時間の残りを前後に半分ずつ割り当てる。この場合は、図の下に「ウォームアップ・クールダウンの長さは目安」と出る</td></tr>
+</table>
+<p>メニューを<span class="kbd">編集</span>して時間・本数・レストを変えると、手順の一覧は外れ、新しい数字から図を描き直します。メモだけを変えた場合は、そのまま残ります。</p>
+
+<h3>短縮版 — 時間がない日の軽い版 </h3>
 <p>予定どおりの時間が取れない日に「全部やらないか、ゼロか」になると、流れが途切れます。そこで各メニューに<b>短縮版</b>を持たせられるようにしました。</p>
 <table>
 <tr><th>場面</th><th>操作</th></tr>
@@ -641,7 +726,7 @@ ATL（今日）= ATL（昨日）+（今日のTSS − ATL（昨日））÷ 7
 <div class="co co-good"><b>短縮版は「実施」として数えます</b>
 短縮版で実施したメニューも達成率に入ります。サマリーには週ごとに「（うち短縮版○件）」と出るので、AIは「この週は時間が足りなかった」と分かったうえで翌週を組めます。</div>
 
-<h3>達成度 — 予定に対してどれだけできたか <span class="new">NEW</span></h3>
+<h3>達成度 — 予定に対してどれだけできたか </h3>
 <p>終わった日のメニューには、達成度の印と色が付きます。基準は TrainingPeaks と同じです。インターバル系は本数、連続系は時間で比べます。</p>
 <table>
 <tr><th>印</th><th>予定に対する割合</th><th>表示</th></tr>
@@ -652,7 +737,7 @@ ATL（今日）= ATL（昨日）+（今日のTSS − ATL（昨日））÷ 7
 </table>
 <p>この印は、ホームの1週間の帯、プラン画面、2つのカレンダー、週間レビューに出ます。<b>達成率は「今日までに予定していた分」で計算</b>するので、週の初めに低く出ることはありません（今日の分は、実施済みのときだけ数えます）。</p>
 
-<h3>別の日に移す <span class="new">NEW</span></h3>
+<h3>別の日に移す </h3>
 <p>未実施のメニューは、<span class="kbd">→ 別の日に移す</span>（ホーム・記録画面）または<span class="kbd">別の日に移す</span>（プラン画面）で、今日から7日先までの日に移せます。移す先の一覧には、その日の「使える時間」と、すでにある予定の件数が出ます。移した先にライドが取り込み済みなら、その場で照合して実施済みにします。</p>
 
 <div class="co co-info"><b>プラン作成のコツ（配分の3原則）</b>
@@ -722,26 +807,35 @@ CTLの増え方: 直近7日で +3.7（増やしすぎの目安は週 +8 超）
 事情・条件: 平日は室内のZwiftのみ。木曜は当直
 ■ 使えるメニューID …
 ■ 返答のお願い
-（JSONの形式と、noteの書き方・短縮版の付け方の指定が続く）</pre>
+（図も添えるお願い、JSONの形式、noteの書き方、短縮版と手順の一覧（steps）の付け方の指定が続く）</pre>
 
-<p>ポイントは5つあります。<b>①使える時間と事情</b>がそのまま入るので、AIに書き足す必要がありません。<b>②休止・再開の状況</b>が入るので、AIが無理な負荷を組みません。<b>③パワーゾーンのワット</b>が入るので、noteに書かれるワット数が今のFTPに合います。<b>④アプリの判定</b>（立ち上げ中／ちょうどよい負荷／疲労が大きい、CTLの増え方、達成の内訳）が入るので、AIが同じ基準で考えられます。<b>⑤返答のお願い</b>に、noteを「Zwift ○○W。」で始めて手順（何分・何W・どの順番か）を「→」でつないで書くこと、ウォームアップ・クールダウンを略語にしないこと、各メニューに短縮版と<b>全体の時間（totalMin）</b>を付けることが入っています。</p>
+<p>ポイントは5つあります。<b>①使える時間と事情</b>がそのまま入るので、AIに書き足す必要がありません。<b>②休止・再開の状況</b>が入るので、AIが無理な負荷を組みません。<b>③パワーゾーンのワット</b>が入るので、noteに書かれるワット数が今のFTPに合います。<b>④アプリの判定</b>（立ち上げ中／ちょうどよい負荷／疲労が大きい、CTLの増え方、達成の内訳）が入るので、AIが同じ基準で考えられます。<b>⑤返答のお願い</b>に、noteを「Zwift ○○W。」で始めて手順（何分・何W・どの順番か）を「→」でつないで書くこと、ウォームアップ・クールダウンを略語にしないこと、各メニューに短縮版と<b>全体の時間（totalMin）</b>を付けることが入っています。12月版からは、<b>説明に図も添えること</b>と、各メニューに<b>手順の一覧（steps）</b>を付けることも入りました。</p>
 
 <div class="co co-info"><b>手順を「→」でつなぐ理由</b>
 メモが「Zwift 158-169W。ウォームアップ10分→10分×2本（間に5分）→クールダウン10分」のように書かれていると、アプリが「→」で区切って、<b>番号つきの手順</b>として表示します。ホームと記録画面で、そのまま上から順にこなせます。</div>
 
+<div class="co co-info"><b>手順の一覧（steps）— 図のもと<span class="new">NEW</span></b>
+メモと同じ手順を、アプリが読める形でもう一度書いたものです。AIが次のように返します（<code>min</code>＝分、<code>w</code>＝目標ワット、<code>repeat</code>＝本数、<code>restMin</code>・<code>restW</code>＝間の休みの分とワット）。
+<pre style="margin:8px 0 6px">"steps":[{"label":"ウォームアップ","min":10,"w":100},
+         {"label":"本編","min":10,"w":"176-188","repeat":2,"restMin":5,"restW":100},
+         {"label":"クールダウン","min":10,"w":100}]</pre>
+アプリは、これをもとに<b>メニューの図</b>を描きます（<a href="#s9" style="color:var(--sky)">第9章</a>）。自分で書く必要はありません。AIが付け忘れても、図は時間と本数から組み立てて出ます。</div>
+
 <h3>③ AIに相談する</h3>
 <p>貼り付ける先はClaudeなどとの会話画面です。使える時間はサマリーに入っているので、<b>貼り付けて「お願いします」だけ</b>でも構いません。特別に伝えたいこと（「今週は疲れが抜けない」など）があれば一言添えてください。</p>
+<p>12月版から、サマリーに「文章に加えて、1週間のメニューの形が分かる図も添えてください」というお願いが入っています。図を描けるAIなら、返答の中にも図が付きます。描けない場合は文章だけになりますが、次の取り込みのときに<b>アプリが図を出す</b>ので、困ることはありません。</p>
 <p>毎週相談するなら、<b>相談用の会話を1つ決めて使い続ける</b>のが実用的です。会話が長くなったら新しく始めて、そこにサマリーを貼れば文脈は復元できます。</p>
 
 <h3>④⑤ プランを取り込む</h3>
 <p>AIの返答の中にあるJSONを、<b>説明文ごとコピーして構いません</b>。<span class="tab">▦ プラン</span>の<span class="kbd">🤖 AIのプランを取り込む</span>に貼り付けてください。コードブロックの記号や前後の日本語は自動で取り除かれます。</p>
-<p><span class="kbd">内容を確認する</span>を押すと、取り込む前に確認画面が出ます。短縮版があるメニューは「（短縮版 …）」と並べて表示されます。内容を確認してから<span class="kbd">取り込む</span>を押してください。<b>いきなり書き換わることはありません。</b></p>
+<p><span class="kbd">内容を確認する</span>を押すと、取り込む前に確認画面が出ます。上に<b>1週間の形（図）</b>、その下に文章の一覧が並びます。短縮版があるメニューは「（短縮版 …）」と並べて表示されます。内容を確認してから<span class="kbd">取り込む</span>を押してください。<b>いきなり書き換わることはありません。</b></p>
 
-<h4>確認画面でアプリが調べること <span class="new">NEW</span></h4>
+<h4>確認画面でアプリが調べること <span class="new">更新</span></h4>
 <table>
 <tr><th>調べること</th><th>表示の例</th></tr>
 <tr><td><b>使える時間に収まるか</b></td><td>「火 11/17：『不可』の日に予定があります」「木 11/19：使える時間 30分に対して、約45分の予定です（短縮版 約20分なら収まります）」。収まっていれば「✓ どの日も収まっています」</td></tr>
 <tr><td><b>負荷が増えすぎないか</b></td><td>「予定TSS 約205 ／ このとおりにこなすと、週末のCTLは約7.3（1週間で +3.8）」。週+8を超える場合は注意が出る</td></tr>
+<tr><td><b>手順の一覧が、時間と合っているか</b></td><td>「水曜のメニュー：steps の合計（40分）が全体の時間（45分）と合わないため、図は時間と本数から描きます」。この場合もそのまま取り込めます（図のウォームアップ・クールダウンが目安になるだけで、ほかの数字は変わりません）</td></tr>
 </table>
 <p>収まらない日があっても、そのまま取り込めます。直したいときは、AIに「木曜を30分に収めて」と頼んで、もらい直したJSONを取り込んでください。全体の時間（totalMin）が入っていないメニューは、ウォームアップとクールダウンを合わせて20分（短縮版は10分）として見積もります。</p>
 
@@ -763,7 +857,7 @@ CTLの増え方: 直近7日で +3.7（増やしすぎの目安は週 +8 超）
 <li><b>それも無理な日は、何も入れなくてよい。</b>乗らなかった日はTSS=0として正しく扱われます。体調だけでも付けておくと、AIが状況を読みやすくなります</li>
 </ol>
 
-<h3>その日に使える2つのボタン <span class="new">NEW</span></h3>
+<h3>その日に使える2つのボタン </h3>
 <div class="card">
 <h4 style="margin-top:0"><span class="kbd">⏱ 時間が足りない</span> — 同じメニューを縮める</h4>
 <ol>
@@ -827,7 +921,7 @@ CTLの増え方: 直近7日で +3.7（増やしすぎの目安は週 +8 超）
 <tr><td><span class="lv lv-w">要対応</span> 疲労が大きい</td><td><b>TSBがCTLの −30% より下</b>（以前の版の「TSBが−25より低い」から変更）</td></tr>
 <tr><td><span class="lv lv-c">注意</span> 負荷が4週間ほぼ横ばい</td><td>TSSの変動が8%以内、かつCTLがほとんど上がっていない</td></tr>
 <tr><td><span class="lv lv-i">参考</span> 余力があります</td><td>TSBがCTLの +20% より上で、レースまで3週以上ある</td></tr>
-<tr><td><span class="lv lv-i">参考</span> 立ち上げ中です <span class="new">NEW</span></td><td>CTLが15未満。負荷の増え方より、乗る回数を優先する段階</td></tr>
+<tr><td><span class="lv lv-i">参考</span> 立ち上げ中です </td><td>CTLが15未満。負荷の増え方より、乗る回数を優先する段階</td></tr>
 </table>
 
 <h4>体調について</h4>
@@ -955,7 +1049,7 @@ CTLの増え方: 直近7日で +3.7（増やしすぎの目安は週 +8 超）
 <div class="co co-warn"><b>② 開くブラウザ・アイコンを1つに固定する</b>
 SafariとChromeでは保存場所が別です。iPhoneは「ホーム画面のアイコン（Safari）」、PCは「Chrome」、と1つに決めて、それ以外から開かないでください。データが分裂する事故のほとんどはここで起きます。</div>
 
-<div class="co co-warn"><b>③ iPhoneでは、必ずホーム画面のアイコンから開く</b> <span class="new">NEW</span>
+<div class="co co-warn"><b>③ iPhoneでは、必ずホーム画面のアイコンから開く</b> 
 iPhoneのSafariは、<b>7日間開かなかったサイトの保存データを消す</b>ことがあります（追跡防止のための仕様）。ホーム画面に追加したアイコンから開いた場合は、この対象外です。忙しくて1週間開かなかった、というときに記録が消えるのを防ぐため、アプリは次のことをします。
 <ul style="margin-bottom:0">
 <li>iPhoneでホーム画面以外から開くと、ホームに「ホーム画面のアイコンから開いていません」と案内を出す（移し方の手順つき。「30日間表示しない」も選べます）</li>
@@ -1082,6 +1176,15 @@ JSONには練習記録・体調・体重などの個人情報が含まれます�
 <dt>AIのプランが取り込めない</dt>
 <dd>エラーの内容が画面に表示されます。よくある原因は、メニューIDの打ち間違い（サマリー末尾の「使えるメニューID」を参照するようAIに伝えてください）と、JSONの一部しかコピーできていないこと（<code>{</code> から <code>}</code> まで含めてコピーしてください）。</dd>
 
+<dt>図のウォームアップ・クールダウンの長さが、メモの手順と違う</dt>
+<dd>そのメニューに手順の一覧（steps）が無いためです。図の下に「ウォームアップ・クールダウンの長さは目安」と出ています。手で入れたメニューや、11月版までに取り込んだプランがこれに当たります。新しくコピーしたサマリーでAIにプランを作ってもらうと、手順どおりの図になります。時間・本数・TSSなどの数字は、どちらでも同じです。</dd>
+
+<dt>図のブロックに、ワット数が出ていないものがある</dt>
+<dd>ブロックの幅に収まらないワット数は出しません（はみ出して読めなくなるため）。そのブロックを押すと、図の下に時間とワットが出ます。</dd>
+
+<dt>AIの返答に図が付かない</dt>
+<dd>AIやその使い方によっては、図を描けない場合があります。サマリーにも「描けない場合は省略して構いません」と書いてあります。JSONを取り込めば、アプリが図を出します。以前にコピーしたサマリーを貼り直している場合は、図のお願いが入っていないので、レビュー画面でコピーし直してください。</dd>
+
 <dt>AIのプランの対象週が思っていた週と違う</dt>
 <dd>サマリーのJSONの対象週は、レビュー画面の「使える時間」で選んだ週（今週／来週）になります。今週分を相談したいときは<span class="kbd">今週</span>を選んでからコピーしてください。</dd>
 
@@ -1143,11 +1246,12 @@ JSONには練習記録・体調・体重などの個人情報が含まれます�
 <tr><td><b>intervals.icu</b></td><td>Garmin等と同期して活動を解析・保管する無料サービス。RIDE LOGはここからデータを受け取る</td></tr>
 <tr><td><b>APIキー</b></td><td>intervals.icu が発行する、自分のデータを取り出すための鍵。端末内だけに保存され、書き出しJSONには含まれない</td></tr>
 <tr><td><b>JSON</b></td><td>このアプリのデータファイルの形式。書き出し・読み込み・AIのプラン取り込みすべてに使う</td></tr>
+<tr><td><b>手順の一覧（steps）</b></td><td>AIのプランに入る、メニューの手順（何分・何Wを、どの順番で行うか）。アプリはこれをもとにメニューの図を描く</td></tr>
 </table>
 
 <footer>
 <p style="font-family:var(--head);letter-spacing:.1em;color:var(--sky)">RIDE LOG — PLAN. RIDE. REVIEW.</p>
-<p>この説明書はアプリの更新にあわせて改訂されます（現行：2026年11月 第2版）</p>
+<p>この説明書はアプリの更新にあわせて改訂されます（現行：2026年12月版）</p>
 </footer>
 
 </div>
